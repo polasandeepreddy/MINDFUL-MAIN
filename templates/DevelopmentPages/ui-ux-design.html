@@ -1,0 +1,1228 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}UX/UI Design - MindFul {% endblock %}
+
+{% block content %}
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #EC4899, #8B5CF6);
+            --secondary-gradient: linear-gradient(135deg, #F59E0B, #EF4444);
+            --pink: #EC4899;
+            --purple: #8B5CF6;
+            --amber: #F59E0B;
+            --red: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+    
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.9), rgba(139, 92, 246, 0.9)), 
+                  url('https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1200');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .floating-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-circle, .geometric-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 10s infinite ease-in-out;
+    }
+
+    .floating-circle {
+      width: 60px;
+      height: 60px;
+      background: #ffffff;
+    }
+
+    .floating-circle:nth-child(1) {
+      top: 10%;
+      left: 15%;
+    }
+
+    .floating-circle:nth-child(2) {
+      bottom: 20%;
+      right: 10%;
+    }
+
+    .floating-circle:nth-child(3) {
+      top: 50%;
+      left: 75%;
+    }
+
+    .geometric-shape.triangle {
+      width: 0;
+      height: 0;
+      border-left: 30px solid transparent;
+      border-right: 30px solid transparent;
+      border-bottom: 60px solid white;
+      top: 70%;
+      left: 20%;
+    }
+
+    .geometric-shape.square {
+      width: 50px;
+      height: 50px;
+      background-color: white;
+      top: 30%;
+      right: 20%;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      margin-bottom: 30px;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 10px;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+.btn-outline-custom {
+      border: 2px solid #fff;
+      background: transparent;
+      color: #fff;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 10px;
+    }
+
+    .btn-outline-custom:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-icon {
+      font-size: 3rem;
+      color: #facc15;
+      margin-bottom: 20px;
+      animation: iconBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.25rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+
+      .btn-gradient, .btn-outline-custom {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: white;
+            position: relative;
+        }
+
+        .stat-item {
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--pink);
+            transition: all 0.4s ease;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .stat-item:hover .stat-number {
+            color: var(--purple);
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Platform Cards */
+        .platform-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            background: white;
+        }
+
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .platform-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-20px) rotateX(5deg);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .platform-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .platform-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .platform-card:hover .platform-icon::before {
+            opacity: 1;
+        }
+
+        .platform-card:hover .platform-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Service Cards */
+        .service-card {
+            transition: all 0.5s ease;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            background: white;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.05), rgba(139, 92, 246, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
+        }
+
+        /* Technology Badges */
+        .tech-badge {
+            background: linear-gradient(135deg, #FCE7F3, #EDE9FE);
+            color: #BE185D;
+            transition: all 0.3s ease;
+            border: 1px solid #F9A8D4;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .tech-badge:hover::before {
+            left: 100%;
+        }
+
+        .tech-badge:hover {
+            background: linear-gradient(135deg, #F9A8D4, #C4B5FD);
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 8px 16px rgba(190, 24, 93, 0.2);
+        }
+
+        /* App Type Cards */
+        .app-type-card {
+            transition: all 0.5s ease;
+            overflow: hidden;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.9), rgba(139, 92, 246, 0.9));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+        }
+
+        .app-type-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .app-type-card:hover {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            transform: translateY(-15px) rotateY(5deg);
+        }
+
+        .app-type-card img {
+            transition: transform 0.5s ease;
+        }
+
+        .app-type-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Section Titles */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+            animation: underlineGrow 0.8s ease-out;
+        }
+
+        @keyframes underlineGrow {
+            0% { width: 0; }
+            100% { width: 80px; }
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary-gradient);
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: patternMove 20s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(60px) translateY(60px); }
+        }
+
+        /* Parallax Effect */
+        .parallax {
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Feature Check Animations */
+        .feature-check {
+            color: var(--pink);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .feature-check:hover {
+            transform: scale(1.2) rotate(360deg);
+            color: var(--purple);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .floating-stat {
+                position: static;
+                margin-top: 30px;
+                display: inline-block;
+            }
+            
+            .geometric-shape,
+            .floating-circle {
+                display: none;
+            }
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .circle-number {
+        width: 64px;
+        height: 64px;
+        background-color: #EC4899;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin: 0 auto;
+        }
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.fade-in:nth-child(1) { animation-delay: 0.1s; }
+.fade-in:nth-child(2) { animation-delay: 0.2s; }
+.fade-in:nth-child(3) { animation-delay: 0.3s; }
+.fade-in:nth-child(4) { animation-delay: 0.4s; }
+.fade-in:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+    </div>
+
+<!-- Hero Section -->
+<section class="hero-section d-flex align-items-center justify-content-center text-white pt-5 mt-5">
+    <div class="container hero-content text-center">
+        <div class="hero-icon mb-3">
+            <i class="fas fa-palette fa-3x text-warning"></i>
+        </div>
+        <h1 class="hero-title display-4 fw-bold mb-3">UX/UI Design Excellence</h1>
+        <p class="hero-subtitle lead mb-4">
+           Create exceptional user experiences with human-centered design principles. We craft intuitive interfaces 
+           that delight users and drive business success through thoughtful design, user research, and innovative solutions.
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <button class="btn-gradient px-4 py-2 rounded-pill text-white border-0">
+                <i class="fas fa-magic me-2"></i> Start Design Project
+            </button>
+            <button class="btn-outline-custom px-4 py-2 rounded-pill text-white border border-white">
+                <i class="fas fa-play me-2"></i> View Portfolio
+            </button>
+        </div>
+    </div>
+</section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2" data-target="800">0+</div>
+                        <div class="text-muted fw-medium">Designs Created</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2" data-target="92">0%</div>
+                        <div class="text-muted fw-medium">User Satisfaction</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2" data-target="450">0+</div>
+                        <div class="text-muted fw-medium">User Tests Conducted</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2" data-target="67">0%</div>
+                        <div class="text-muted fw-medium">Conversion Increase</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+<!-- Why Choose Us Section -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">Why Choose Our Design Team</h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px;">
+        We combine creativity with strategy, using data-driven insights to create designs that truly resonate with users
+      </p>
+    </div>
+    <div class="row justify-content-center g-4">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-people fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">User Research</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-pencil fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Creative Design</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-graph-up fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Data-Driven</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-phone fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Mobile First</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-universal-access fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Accessibility</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-arrow-repeat fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Iterative Process</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hover-effect {
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+  }
+  .hover-effect:hover {
+    background-color: #EC4899;
+    color: #fff !important;
+    transform: translateY(-5px);
+  }
+  .hover-effect:hover i {
+    color: #fff;
+  }
+</style>
+
+    <!-- Design Services Section -->
+    <section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">Our Design Services</h2>
+        <p class="lead text-muted mx-auto reveal" style="max-width: 600px;">
+            Comprehensive design solutions from user research to final implementation and testing.
+        </p>
+        </div>
+        <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="100">
+            <div class="platform-icon bg-primary mx-auto mb-4">
+                <i class="fas fa-users fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">User Research</h3>
+            <p class="text-muted">Deep user insights through interviews, surveys, personas, and behavioral analysis to inform design decisions.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="200">
+            <div class="platform-icon bg-success mx-auto mb-4">
+                <i class="fas fa-sitemap fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Information Architecture</h3>
+            <p class="text-muted">Organize content and features logically with user flows, sitemaps, and navigation structures.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="300">
+            <div class="platform-icon bg-info mx-auto mb-4">
+                <i class="fas fa-pencil-ruler fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Wireframing & Prototyping</h3>
+            <p class="text-muted">Low and high-fidelity wireframes, interactive prototypes for concept validation and user testing.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="400">
+            <div class="platform-icon bg-warning mx-auto mb-4">
+                <i class="fas fa-palette fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Visual Design</h3>
+            <p class="text-muted">Beautiful, brand-consistent interfaces with color theory, typography, and visual hierarchy principles.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="500">
+            <div class="platform-icon bg-danger mx-auto mb-4">
+                <i class="fas fa-mobile-alt fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Responsive Design</h3>
+            <p class="text-muted">Seamless experiences across all devices with mobile-first approach and adaptive layouts.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="600">
+            <div class="platform-icon bg-secondary mx-auto mb-4">
+                <i class="fas fa-vial fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Usability Testing</h3>
+            <p class="text-muted">Validate designs through user testing, A/B testing, and iterative improvements based on feedback.</p>
+            </div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- Design Specializations Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">Design Specializations</h2>
+                <p class="lead text-muted mx-auto reveal" style="max-width: 600px;">
+                    Expertise across different types of digital products and user experiences
+                </p>
+            </div>
+            <div class="row g-4">
+
+                <!-- Specialization 1 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-right">
+                        <img src="https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Web App Design" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Web Application Design</h3>
+                            <p class="text-muted mb-4">Complex dashboard interfaces, admin panels, and SaaS product designs with focus on usability.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Dashboard Design
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        SaaS Interfaces
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Data Visualization
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Admin Panels
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialization 2 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-left">
+                        <img src="https://images.pexels.com/photos/147413/twitter-facebook-together-exchange-of-information-147413.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Mobile App Design" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Mobile App Design</h3>
+                            <p class="text-muted mb-4">Native iOS and Android app interfaces optimized for touch interactions and mobile contexts.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        iOS Guidelines
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Material Design
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Touch Optimization
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Micro-interactions
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialization 3 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-right">
+                        <img src="https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="E-commerce Design" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">E-commerce Design</h3>
+                            <p class="text-muted mb-4">Conversion-optimized online stores with focus on product discovery and seamless checkout flows.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Product Catalogs
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Checkout Flow
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Search & Filters
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Cart Optimization
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialization 4 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-left">
+                        <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Brand Design" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Brand & Identity Design</h3>
+                            <p class="text-muted mb-4">Complete brand systems including logos, guidelines, and consistent visual identity across touchpoints.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Logo Design
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Brand Guidelines
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Color Systems
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Typography
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialization 5 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-right">
+                        <img src="https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Landing Page Design" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Landing Page Design</h3>
+                            <p class="text-muted mb-4">High-converting landing pages for marketing campaigns with clear value propositions and CTAs.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Conversion Focus
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        A/B Testing
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Lead Generation
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Analytics Setup
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialization 6 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-left">
+                        <img src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Design Systems" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Design Systems</h3>
+                            <p class="text-muted mb-4">Scalable component libraries and style guides that ensure consistency across all digital products.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Component Library
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Style Guide
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Design Tokens
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Documentation
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Tools Section -->
+    <section class="py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">Design Tools & Technologies</h2>
+            <p class="lead text-muted mb-5 mx-auto reveal" style="max-width: 600px;">
+                Industry-standard design tools and cutting-edge technologies for creating exceptional user experiences.
+            </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3 mb-5 reveal">
+        <!-- Design Tools -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Figma</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Adobe XD</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Sketch</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Adobe Creative Suite</span>
+
+        <!-- Prototyping -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">InVision</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Principle</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Framer</span>
+
+        <!-- User Research -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Miro</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Hotjar</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Maze</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">UserTesting</span>
+
+        <!-- Development Handoff -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Zeplin</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Abstract</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Avocode</span>
+
+        <!-- Design Systems -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Storybook</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Design Tokens</span>
+
+        <!-- Analytics & Testing -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Google Analytics</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Optimizely</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Mixpanel</span>
+    </div>
+
+    <div class="scroll-container">
+        <div class="scroll-item reveal" data-aos="fade-up" data-aos-delay="100">
+            <img src="https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                alt="User-Centered Design" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+            <h3 class="h5 fw-bold mb-2">User-Centered Design</h3>
+            <p class="text-muted">Design decisions based on real user needs and behaviors</p>
+        </div>
+        <div class="scroll-item reveal" data-aos="fade-up" data-aos-delay="200">
+            <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                alt="Accessibility" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+            <h3 class="h5 fw-bold mb-2">Accessibility</h3>
+            <p class="text-muted">Inclusive design that works for users of all abilities</p>
+        </div>
+        <div class="scroll-item reveal" data-aos="fade-up" data-aos-delay="300">
+            <img src="https://images.pexels.com/photos/4386466/pexels-photo-4386466.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                alt="Performance" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+            <h3 class="h5 fw-bold mb-2">Performance Focus</h3>
+            <p class="text-muted">Optimized designs that load fast and work smoothly</p>
+        </div>
+        <div class="scroll-item reveal" data-aos="fade-up" data-aos-delay="400">
+            <img src="https://images.pexels.com/photos/590016/pexels-photo-590016.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                alt="Brand Consistency" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+            <h3 class="h5 fw-bold mb-2">Brand Consistency</h3>
+            <p class="text-muted">Cohesive visual identity across all touchpoints</p>
+        </div>
+    </div>
+    </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+            <h2 class="display-6 fw-bold text-dark mb-3">Our Design Process</h2>
+            <p class="lead text-muted mx-auto" style="max-width: 700px;">
+                A human-centered design methodology that ensures we create solutions that truly meet user needs
+            </p>
+            </div>
+
+            <div class="row text-center">
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">01</div>
+                <h5 class="fw-bold text-dark mb-2">Discovery & Research</h5>
+                <p class="text-muted small">User interviews, competitive analysis, and business requirements gathering</p>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">02</div>
+                <h5 class="fw-bold text-dark mb-2">Define & Strategize</h5>
+                <p class="text-muted small">Create personas, user journeys, and define design principles</p>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">03</div>
+                <h5 class="fw-bold text-dark mb-2">Ideate & Wireframe</h5>
+                <p class="text-muted small">Brainstorm solutions and create low-fidelity wireframes</p>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">04</div>
+                <h5 class="fw-bold text-dark mb-2">Design & Prototype</h5>
+                <p class="text-muted small">High-fidelity designs and interactive prototypes</p>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">05</div>
+                <h5 class="fw-bold text-dark mb-2">Test & Iterate</h5>
+                <p class="text-muted small">User testing, feedback collection, and design refinement</p>
+            </div>
+            </div>
+        </div>
+    </section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container text-center text-white">
+        <div class="reveal">
+            <h2 class="display-5 fw-bold mb-4">Let's Create Amazing User Experiences Together</h2>
+            <p class="lead mb-5 mx-auto" style="max-width: 600px; color: rgba(255, 255, 255, 0.9);">
+                Partner with our design team to create intuitive, beautiful, and user-centered digital experiences that drive results.
+            </p>
+            <div class="d-flex flex-column flex-sm-row gap-4 justify-content-center">
+                <a href="{% url 'contact' %}" class="btn btn-gradient btn-lg px-5 py-3 rounded-pill fw-semibold">
+                    <i class="fas fa-palette me-2"></i>
+                    Start Design Project
+                </a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-custom btn-lg px-5 py-3 rounded-pill fw-semibold">
+                    <i class="fas fa-eye me-2"></i>
+                    View Our Portfolio
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Hide loading overlay
+        window.addEventListener('load', () => {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            setTimeout(() => {
+                loadingOverlay.classList.add('hidden');
+            }, 1000);
+        });
+
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Counter animation for stats
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number[data-target]');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current) + (counter.textContent.includes('%') ? '%' : '+');
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.textContent = target + (counter.textContent.includes('%') ? '%' : '+');
+                    }
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCounter();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                
+                observer.observe(counter);
+            });
+        }
+
+        animateCounters();
+
+        // Auto scroll for showcase
+        const scrollContainer = document.querySelector('.scroll-container');
+        if (scrollContainer) {
+            setInterval(() => {
+                scrollContainer.scrollBy({
+                    left: scrollContainer.clientWidth,
+                    behavior: 'smooth'
+                });
+
+                if (scrollContainer.scrollLeft + scrollContainer.clientWidth >= scrollContainer.scrollWidth - 10) {
+                    setTimeout(() => {
+                        scrollContainer.scrollTo({ left: 0, behavior: 'smooth' });
+                    }, 1000);
+                }
+            }, 4000);
+        }
+
+    </script>
+
+{% endblock %}

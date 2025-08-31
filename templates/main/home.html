@@ -1,0 +1,1336 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    /* Advanced 3D and Animation Styles */
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.08)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        animation: grain-move 20s linear infinite;
+        opacity: 0.3;
+    }
+    
+    @keyframes grain-move {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(-100px, -100px); }
+    }
+    
+    .floating-3d {
+        animation: float3d 6s ease-in-out infinite;
+        transform-style: preserve-3d;
+    }
+    
+    @keyframes float3d {
+        0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+        25% { transform: translateY(-20px) rotateX(5deg) rotateY(5deg); }
+        50% { transform: translateY(-10px) rotateX(-5deg) rotateY(10deg); }
+        75% { transform: translateY(-15px) rotateX(5deg) rotateY(-5deg); }
+    }
+    
+    .hero-3d-elements {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+    
+    .floating-shape {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: floatShape 15s linear infinite;
+    }
+    
+    .floating-shape:nth-child(1) {
+        width: 80px;
+        height: 80px;
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+    }
+    
+    .floating-shape:nth-child(2) {
+        width: 120px;
+        height: 120px;
+        top: 60%;
+        right: 15%;
+        animation-delay: -5s;
+    }
+    
+    .floating-shape:nth-child(3) {
+        width: 60px;
+        height: 60px;
+        top: 80%;
+        left: 20%;
+        animation-delay: -10s;
+    }
+    
+    @keyframes floatShape {
+        0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+        25% { transform: translateY(-30px) rotate(90deg); opacity: 0.6; }
+        50% { transform: translateY(-60px) rotate(180deg); opacity: 0.3; }
+        75% { transform: translateY(-30px) rotate(270deg); opacity: 0.6; }
+    }
+    
+    /* Advanced Service Cards */
+    .service-card-3d {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 24px;
+        padding: 40px 30px;
+        height: 420px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transform-style: preserve-3d;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .service-card-3d::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        border-radius: 24px;
+    }
+    
+    .service-card-3d:hover {
+        transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+    
+    .service-card-3d:hover::before {
+        opacity: 1;
+    }
+    
+    .service-icon-3d {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        transition: all 0.3s ease;
+        transform-style: preserve-3d;
+    }
+    
+    .service-card-3d:hover .service-icon-3d {
+        transform: rotateY(180deg) scale(1.1);
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    
+    .service-icon-3d i {
+        font-size: 32px;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    
+    /* Advanced Project Cards */
+    .project-card-3d {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        height: 350px;
+        transition: all 0.4s ease;
+        transform-style: preserve-3d;
+    }
+    
+    .project-card-3d:hover {
+        transform: translateY(-10px) rotateX(5deg);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .project-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+    
+    .project-card-3d:hover .project-image {
+        transform: scale(1.1);
+    }
+    
+    .project-overlay-3d {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 30px;
+        opacity: 0;
+        transition: all 0.4s ease;
+        transform: translateY(20px);
+    }
+    
+    .project-card-3d:hover .project-overlay-3d {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    /* Advanced Team Cards */
+    .team-card-3d {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        height: 400px;
+        transition: all 0.4s ease;
+        transform-style: preserve-3d;
+    }
+    
+    .team-card-3d:hover {
+        transform: translateY(-10px) rotateY(5deg);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .team-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+    
+    .team-card-3d:hover .team-image {
+        transform: scale(1.05);
+    }
+    
+    .team-overlay-3d {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        padding: 30px 20px 20px;
+        transform: translateY(100%);
+        transition: transform 0.4s ease;
+    }
+    
+    .team-card-3d:hover .team-overlay-3d {
+        transform: translateY(0);
+    }
+    
+    /* Advanced Statistics */
+
+    
+    .stat-item {
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .stat-number {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: #fbbf24;
+        text-shadow: 0 2px 10px rgba(251, 191, 36, 0.3);
+        margin-bottom: 10px;
+        display: block;
+    }
+    
+    .stat-label {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.8);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+    
+    /* Advanced Testimonial Cards */
+    .testimonial-card-3d {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 35px;
+        height: 100%;
+        transition: all 0.3s ease;
+        transform-style: preserve-3d;
+    }
+    
+    .testimonial-card-3d:hover {
+        transform: translateY(-5px) rotateX(2deg);
+        background: rgba(255, 255, 255, 0.15);
+    }
+    
+    /* Advanced Button Styles */
+    .btn-3d {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 50px;
+        padding: 18px 40px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        transform-style: preserve-3d;
+    }
+    
+    .btn-3d::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s ease;
+    }
+    
+    .btn-3d:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-3d:hover::before {
+        left: 100%;
+    }
+    
+    .btn-outline-3d {
+        background: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        border-radius: 50px;
+        padding: 16px 38px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-outline-3d:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.6);
+        transform: translateY(-3px);
+        color: white;
+    }
+    
+    /* Section Spacing */
+    .section-padding {
+        padding: 120px 0;
+    }
+    
+    .section-padding-sm {
+        padding: 80px 0;
+    }
+    
+    /* Typography Enhancements */
+    .display-1 {
+        font-size: 4.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+    }
+    
+    .display-2 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+    
+    .lead-lg {
+        font-size: 1.4rem;
+        font-weight: 400;
+        line-height: 1.6;
+    }
+    
+    /* Advanced Responsive Design */
+    @media (max-width: 768px) {
+        .hero-section {
+            min-height: 90vh;
+            padding: 60px 0;
+        }
+        
+        .display-1 {
+            font-size: 2.8rem;
+        }
+        
+        .display-2 {
+            font-size: 2.2rem;
+        }
+        
+        .service-card-3d {
+            height: auto;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+        }
+    }
+    
+    /* Loading Animation */
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+    }
+    
+    .fade-in-up.animate {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, #5a67d8 0%, #6b4c98 100%);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section d-flex align-items-center pt-5 mt-5 position-relative overflow-hidden text-white" 
+         style="min-height: 100vh;">
+
+    <!-- Blurred Background Image -->
+    <div class="position-absolute top-0 start-0 w-100 h-100" 
+         style="background: url('https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&h=1600') no-repeat center center/cover;
+                filter: blur(5px);
+                z-index: 0;">
+    </div>
+
+    <!-- Dark Overlay -->
+    <div class="position-absolute top-0 start-0 w-100 h-100" 
+         style="background: rgba(0, 0, 0, 0.6); z-index: 1;">
+    </div>
+
+    <!-- Floating Shapes (Optional) -->
+    <div class="hero-3d-elements position-absolute top-0 start-0 w-100 h-100" style="z-index: 1;">
+        <div class="floating-shape" style="top: 20%; left: 10%;"></div>
+        <div class="floating-shape" style="top: 60%; left: 75%;"></div>
+        <div class="floating-shape" style="top: 40%; left: 45%;"></div>
+    </div>
+
+    <!-- Foreground Content -->
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center min-vh-100">
+            <!-- Left Column -->
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="mb-4">
+                    <span class="badge bg-warning text-dark px-2 py-1 rounded-pill fs-7 fw-normal">
+                        <i class="fas fa-sparkles me-1"></i>Premium Digital Solutions
+                    </span>
+                </div>
+
+                <h1 class="display-1 fw-bold text-white mb-4">
+                    Digital Excellence
+                    <span class="text-warning d-block">Redefined</span>
+                </h1>
+
+                <p class="lead-lg text-white mb-4">
+                    Transform Your Business with Cutting-Edge Technology
+                </p>
+
+                <p class="text-white fs-5 mb-5 opacity-75">
+                    We create powerful mobile applications, web platforms, and data solutions 
+                    that deliver exceptional results and drive innovation.
+                </p>
+
+                <div class="d-flex flex-column flex-sm-row gap-4 mb-5">
+                    <a href="{% url 'contact' %}" class="btn btn-3d text-white text-decoration-none">
+                        <i class="fas fa-rocket me-2"></i>Start Your Project
+                    </a>
+                    <a href="{% url 'portfolio' %}" class="btn btn-outline-3d text-decoration-none">
+                        <i class="fas fa-play me-2"></i>View Our Work
+                    </a>
+                </div>
+
+                <!-- Stats -->
+<div class="text-white stats-container">
+    <div class="row text-center">
+        <div class="col-6 col-md-3 mb-3">
+            <div class="stat-item">
+                <span class="stat-number display-6 fw-bold" data-target="10">0</span>
+                <div class="stat-label">Projects</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+            <div class="stat-item">
+                <span class="stat-number display-6 fw-bold" data-target="15">0</span>
+                <div class="stat-label">Clients</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+            <div class="stat-item">
+                <span class="stat-number display-6 fw-bold" data-target="8">0</span>
+                <div class="stat-label">Experts</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+            <div class="stat-item">
+                <span class="stat-number display-6 fw-bold" data-target="5" data-suffix="+">0</span>
+                <div class="stat-label">Years</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="text-center">
+                    <div class="floating-animation">
+                        <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                             alt="Digital Innovation" class="img-fluid rounded-4 shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Floating Shape & Button Styles -->
+<style>
+    .floating-shape {
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: floatAnim 8s infinite ease-in-out;
+        z-index: -1;
+    }
+    @keyframes floatAnim {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+
+    .btn-3d {
+        background: linear-gradient(135deg, #059669, #1d4ed8);
+        padding: 14px 30px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: transform 0.3s ease;
+        border: none;
+    }
+    .btn-3d:hover {
+        transform: translateY(-3px);
+    }
+    .btn-outline-3d {
+        border: 2px solid #fff;
+        padding: 14px 30px;
+        border-radius: 12px;
+        color: #fff;
+        font-weight: 600;
+        transition: background 0.3s ease;
+    }
+    .btn-outline-3d:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+</style>
+
+<!-- JS for Counter Animation -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const counters = document.querySelectorAll('.stat-number');
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = Math.ceil(target / 100);
+
+                if (count < target) {
+                    counter.innerText = count + increment;
+                    setTimeout(updateCount, 20);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            updateCount();
+        });
+    });
+</script>
+
+
+<!-- Advanced Services Section -->
+<section class="section-padding bg-light" id="services">
+    <div class="container">
+        <div class="text-center mb-5 fade-in-up">
+            <span class="badge bg-primary text-white px-4 py-3 rounded-pill mb-4 fs-6 fw-semibold">
+                <i class="fas fa-cogs me-2"></i>Our Expertise
+            </span>
+            <h2 class="display-2 fw-bold mb-4">Comprehensive Digital Solutions</h2>
+            <p class="lead-lg text-muted mx-auto" style="max-width: 600px;">
+                From concept to deployment, we provide end-to-end digital services that transform your business with cutting-edge technology.
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Web Development -->
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="service-card-3d">
+                    <div class="service-icon-3d">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-center">Web Development</h4>
+                    <p class="text-muted mb-4 text-center">
+                        Modern, responsive web applications built with React, Vue, Angular, and Node.js for optimal performance and user experience.
+                    </p>
+                    <div class="text-center mb-4">
+                        <span class="badge bg-light text-dark me-2 mb-2">React</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">Node.js</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">TypeScript</span>
+                    </div>
+                    <div class="text-center">
+                        <a href="#" class="btn btn-outline-primary rounded-pill">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Development -->
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="service-card-3d">
+                    <div class="service-icon-3d">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-center">Mobile Development</h4>
+                    <p class="text-muted mb-4 text-center">
+                        Native and cross-platform mobile applications for iOS and Android that deliver seamless user experiences.
+                    </p>
+                    <div class="text-center mb-4">
+                        <span class="badge bg-light text-dark me-2 mb-2">React Native</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">Flutter</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">Swift</span>
+                    </div>
+                    <div class="text-center">
+                        <a href="#" class="btn btn-outline-primary rounded-pill">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Data Science -->
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="service-card-3d">
+                    <div class="service-icon-3d">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-center">Data Science & Analytics</h4>
+                    <p class="text-muted mb-4 text-center">
+                        Transform your data into actionable insights with machine learning, AI, and advanced analytics solutions.
+                    </p>
+                    <div class="text-center mb-4">
+                        <span class="badge bg-light text-dark me-2 mb-2">Python</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">TensorFlow</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">ML</span>
+                    </div>
+                    <div class="text-center">
+                        <a href="#" class="btn btn-outline-primary rounded-pill">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- UX/UI Design -->
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="service-card-3d">
+                    <div class="service-icon-3d">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-center">UX/UI Design</h4>
+                    <p class="text-muted mb-4 text-center">
+                        User-centered design solutions that create intuitive, engaging, and conversion-focused digital experiences.
+                    </p>
+                    <div class="text-center mb-4">
+                        <span class="badge bg-light text-dark me-2 mb-2">Figma</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">Adobe XD</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">Sketch</span>
+                    </div>
+                    <div class="text-center">
+                        <a href="#" class="btn btn-outline-primary rounded-pill">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cloud Development -->
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="service-card-3d">
+                    <div class="service-icon-3d">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-center">Cloud Development</h4>
+                    <p class="text-muted mb-4 text-center">
+                        Scalable cloud solutions on AWS, Azure, and Google Cloud with microservices architecture and serverless computing.
+                    </p>
+                    <div class="text-center mb-4">
+                        <span class="badge bg-light text-dark me-2 mb-2">AWS</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">Azure</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">GCP</span>
+                    </div>
+                    <div class="text-center">
+                        <a href="#" class="btn btn-outline-primary rounded-pill">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DevOps -->
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="service-card-3d">
+                    <div class="service-icon-3d">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-center">DevOps & CI/CD</h4>
+                    <p class="text-muted mb-4 text-center">
+                        Streamline development workflows with automated testing, deployment pipelines, and infrastructure as code.
+                    </p>
+                    <div class="text-center mb-4">
+                        <span class="badge bg-light text-dark me-2 mb-2">Docker</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">Kubernetes</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">Jenkins</span>
+                    </div>
+                    <div class="text-center">
+                        <a href="#" class="btn btn-outline-primary rounded-pill">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cyber Security -->
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="service-card-3d">
+                    <div class="service-icon-3d">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-center">Cyber Security</h4>
+                    <p class="text-muted mb-4 text-center">
+                        Comprehensive security solutions including penetration testing, compliance audits, and threat assessment.
+                    </p>
+                    <div class="text-center mb-4">
+                        <span class="badge bg-light text-dark me-2 mb-2">Penetration Testing</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">GDPR</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">ISO 27001</span>
+                    </div>
+                    <div class="text-center">
+                        <a href="#" class="btn btn-outline-primary rounded-pill">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enterprise Software -->
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="service-card-3d">
+                    <div class="service-icon-3d">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-center">Enterprise Software</h4>
+                    <p class="text-muted mb-4 text-center">
+                        Custom ERP, CRM, and business management solutions designed to streamline operations and boost productivity.
+                    </p>
+                    <div class="text-center mb-4">
+                        <span class="badge bg-light text-dark me-2 mb-2">ERP</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">CRM</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">SAP</span>
+                    </div>
+                    <div class="text-center">
+                        <a href="#" class="btn btn-outline-primary rounded-pill">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- n8n Development -->
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="service-card-3d">
+                    <div class="service-icon-3d">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-center">n8n Automation</h4>
+                    <p class="text-muted mb-4 text-center">
+                        Workflow automation and API integration solutions using n8n to connect your tools and streamline processes.
+                    </p>
+                    <div class="text-center mb-4">
+                        <span class="badge bg-light text-dark me-2 mb-2">n8n</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">API Integration</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">Automation</span>
+                    </div>
+                    <div class="text-center">
+                        <a href="#" class="btn btn-outline-primary rounded-pill">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- EDI Solutions -->
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="service-card-3d">
+                    <div class="service-icon-3d">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-center">EDI Solutions</h4>
+                    <p class="text-muted mb-4 text-center">
+                        Electronic Data Interchange solutions for seamless B2B communication and supply chain integration.
+                    </p>
+                    <div class="text-center mb-4">
+                        <span class="badge bg-light text-dark me-2 mb-2">EDI</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">B2B Integration</span>
+                        <span class="badge bg-light text-dark me-2 mb-2">Supply Chain</span>
+                    </div>
+                    <div class="text-center">
+                        <a href="#" class="btn btn-outline-primary rounded-pill">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5 fade-in-up">
+            <a href="#contact" class="btn btn-3d text-white text-decoration-none px-5">
+                Get Started Today <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Advanced Portfolio Section -->
+<section class="section-padding" id="portfolio">
+    <div class="container">
+        <div class="text-center mb-5 fade-in-up">
+            <span class="badge bg-success text-white px-4 py-3 rounded-pill mb-4 fs-6 fw-semibold">
+                <i class="fas fa-briefcase me-2"></i>Our Portfolio
+            </span>
+            <h2 class="display-2 fw-bold mb-4">Featured Projects</h2>
+            <p class="lead-lg text-muted mx-auto" style="max-width: 600px;">
+                Explore our successful projects and see how we've helped businesses transform their digital presence with innovative solutions.
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="project-card-3d">
+                    <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="E-commerce Platform" class="project-image">
+                    <div class="project-overlay-3d">
+                        <h4 class="text-white fw-bold mb-3">E-commerce Platform</h4>
+                        <p class="text-white mb-4">Modern React-based e-commerce solution with advanced analytics and AI recommendations.</p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2">React</span>
+                            <span class="badge bg-light text-dark me-2">Node.js</span>
+                            <span class="badge bg-light text-dark me-2">AI</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-light rounded-pill">
+                            View Details <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="project-card-3d">
+                    <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="Mobile Banking App" class="project-image">
+                    <div class="project-overlay-3d">
+                        <h4 class="text-white fw-bold mb-3">Mobile Banking App</h4>
+                        <p class="text-white mb-4">Secure mobile banking application with biometric authentication and real-time transactions.</p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2">React Native</span>
+                            <span class="badge bg-light text-dark me-2">Security</span>
+                            <span class="badge bg-light text-dark me-2">Fintech</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-light rounded-pill">
+                            View Details <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="project-card-3d">
+                    <img src="https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="Data Analytics Dashboard" class="project-image">
+                    <div class="project-overlay-3d">
+                        <h4 class="text-white fw-bold mb-3">Analytics Dashboard</h4>
+                        <p class="text-white mb-4">Real-time data visualization platform with machine learning insights and predictive analytics.</p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2">Python</span>
+                            <span class="badge bg-light text-dark me-2">ML</span>
+                            <span class="badge bg-light text-dark me-2">D3.js</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-light rounded-pill">
+                            View Details <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="project-card-3d">
+                    <img src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="Enterprise ERP System" class="project-image">
+                    <div class="project-overlay-3d">
+                        <h4 class="text-white fw-bold mb-3">Enterprise ERP System</h4>
+                        <p class="text-white mb-4">Comprehensive ERP solution for manufacturing with inventory management and supply chain optimization.</p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2">Java</span>
+                            <span class="badge bg-light text-dark me-2">Spring</span>
+                            <span class="badge bg-light text-dark me-2">Oracle</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-light rounded-pill">
+                            View Details <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="project-card-3d">
+                    <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="Cloud Infrastructure" class="project-image">
+                    <div class="project-overlay-3d">
+                        <h4 class="text-white fw-bold mb-3">Cloud Infrastructure</h4>
+                        <p class="text-white mb-4">Scalable AWS cloud architecture with auto-scaling, load balancing, and disaster recovery.</p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2">AWS</span>
+                            <span class="badge bg-light text-dark me-2">Docker</span>
+                            <span class="badge bg-light text-dark me-2">Kubernetes</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-light rounded-pill">
+                            View Details <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="project-card-3d">
+                    <img src="https://images.pexels.com/photos/3184287/pexels-photo-3184287.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="Automation Platform" class="project-image">
+                    <div class="project-overlay-3d">
+                        <h4 class="text-white fw-bold mb-3">Automation Platform</h4>
+                        <p class="text-white mb-4">n8n-based workflow automation platform connecting 100+ business tools and services.</p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2">n8n</span>
+                            <span class="badge bg-light text-dark me-2">API</span>
+                            <span class="badge bg-light text-dark me-2">Automation</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-light rounded-pill">
+                            View Details <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5 fade-in-up">
+            <a href="#contact" class="btn btn-3d text-white text-decoration-none px-5">
+                View All Projects <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Advanced Testimonials Section -->
+<section class="section-padding" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <div class="text-center mb-5 fade-in-up">
+            <span class="badge bg-warning text-dark px-4 py-3 rounded-pill mb-4 fs-6 fw-semibold">
+                <i class="fas fa-star me-2"></i>Client Success Stories
+            </span>
+            <h2 class="display-2 fw-bold text-white mb-4">What Our Clients Say</h2>
+            <p class="lead-lg text-white opacity-75 mx-auto" style="max-width: 600px;">
+                Don't just take our word for it. Here's what our clients have to say about their transformative experience with our team.
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 fade-in-up">
+                <div class="testimonial-card-3d">
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="https://images.pexels.com/photos/3184298/pexels-photo-3184298.jpeg?auto=compress&cs=tinysrgb&w=150" 
+                             alt="Sarah Johnson" class="rounded-circle me-3" width="60" height="60" style="object-fit: cover;">
+                        <div>
+                            <h6 class="text-white mb-1 fw-bold">Sarah Johnson</h6>
+                            <small class="text-white opacity-75">CTO, TechCorp</small>
+                            <div class="text-warning mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-white opacity-75 mb-3 fs-6">
+                        "Their expertise in cloud architecture and DevOps transformed our entire infrastructure. 
+                        We saw a 300% improvement in deployment speed and 99.9% uptime."
+                    </p>
+                    <div class="text-warning fw-semibold">TechCorp Solutions</div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 fade-in-up">
+                <div class="testimonial-card-3d">
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="https://images.pexels.com/photos/3184299/pexels-photo-3184299.jpeg?auto=compress&cs=tinysrgb&w=150" 
+                             alt="Michael Chen" class="rounded-circle me-3" width="60" height="60" style="object-fit: cover;">
+                        <div>
+                            <h6 class="text-white mb-1 fw-bold">Michael Chen</h6>
+                            <small class="text-white opacity-75">CEO, FinanceFlow</small>
+                            <div class="text-warning mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-white opacity-75 mb-3 fs-6">
+                        "The mobile banking app they developed exceeded all expectations. 
+                        User engagement increased by 250% and transaction volume doubled within 6 months."
+                    </p>
+                    <div class="text-warning fw-semibold">FinanceFlow Inc.</div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 fade-in-up">
+                <div class="testimonial-card-3d">
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="https://images.pexels.com/photos/3184300/pexels-photo-3184300.jpeg?auto=compress&cs=tinysrgb&w=150" 
+                             alt="Emily Rodriguez" class="rounded-circle me-3" width="60" height="60" style="object-fit: cover;">
+                        <div>
+                            <h6 class="text-white mb-1 fw-bold">Emily Rodriguez</h6>
+                            <small class="text-white opacity-75">VP Operations, RetailMax</small>
+                            <div class="text-warning mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-white opacity-75 mb-3 fs-6">
+                        "Their data science team helped us implement predictive analytics that increased our sales by 40% 
+                        and reduced inventory costs by 25%. Absolutely game-changing!"
+                    </p>
+                    <div class="text-warning fw-semibold">RetailMax Global</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Advanced Team Section -->
+<section class="section-padding bg-light" id="team">
+    <div class="container">
+        <div class="text-center mb-5 fade-in-up">
+            <span class="badge bg-info text-white px-4 py-3 rounded-pill mb-4 fs-6 fw-semibold">
+                <i class="fas fa-users me-2"></i>Our Team
+            </span>
+            <h2 class="display-2 fw-bold mb-4">Meet the Experts</h2>
+            <p class="lead-lg text-muted mx-auto" style="max-width: 600px;">
+                Our diverse team of passionate professionals brings together decades of experience in cutting-edge technologies and innovative solutions.
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="team-card-3d">
+                    <img src="https://images.pexels.com/photos/3184301/pexels-photo-3184301.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                         alt="Alex Thompson" class="team-image">
+                    <div class="team-overlay-3d">
+                        <h5 class="text-white fw-bold mb-2">Alex Thompson</h5>
+                        <p class="text-warning mb-3 fw-semibold">Lead Full-Stack Developer</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="#" class="text-white fs-5"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-white fs-5"><i class="fab fa-github"></i></a>
+                            <a href="#" class="text-white fs-5"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="team-card-3d">
+                    <img src="https://images.pexels.com/photos/3184302/pexels-photo-3184302.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                         alt="Maria Garcia" class="team-image">
+                    <div class="team-overlay-3d">
+                        <h5 class="text-white fw-bold mb-2">Maria Garcia</h5>
+                        <p class="text-warning mb-3 fw-semibold">Senior Data Scientist</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="#" class="text-white fs-5"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-white fs-5"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-white fs-5"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 fade-in-up">
+                <div class="team-card-3d">
+                    <img src="https://images.pexels.com/photos/3184303/pexels-photo-3184303.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                         alt="David Kim" class="team-image">
+                    <div class="team-overlay-3d">
+                        <h5 class="text-white fw-bold mb-2">David Kim</h5>
+                        <p class="text-warning mb-3 fw-semibold">Cloud Solutions Architect</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="#" class="text-white fs-5"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-white fs-5"><i class="fab fa-github"></i></a>
+                            <a href="#" class="text-white fs-5"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5 fade-in-up">
+            <a href="#contact" class="btn btn-3d text-white text-decoration-none px-5">
+                Join Our Team <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Advanced CTA Section -->
+<section class="section-padding" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" id="contact">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 fade-in-up">
+                <h2 class="display-2 fw-bold text-white mb-4">Ready to Transform Your Business?</h2>
+                <p class="lead-lg text-white opacity-75 mb-4">
+                    Let's discuss how we can help you achieve your digital transformation goals 
+                    with our expert development services and cutting-edge solutions.
+                </p>
+                <div class="row mt-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center text-white">
+                            <i class="fas fa-check-circle text-warning me-3 fs-5"></i>
+                            <span class="fs-5">Free Consultation</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center text-white">
+                            <i class="fas fa-check-circle text-warning me-3 fs-5"></i>
+                            <span class="fs-5">24/7 Support</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center text-white">
+                            <i class="fas fa-check-circle text-warning me-3 fs-5"></i>
+                            <span class="fs-5">Agile Development</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center text-white">
+                            <i class="fas fa-check-circle text-warning me-3 fs-5"></i>
+                            <span class="fs-5">Scalable Solutions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center fade-in-up">
+                <a href="#" class="btn btn-warning btn-lg px-5 py-4 rounded-pill fw-bold fs-5 text-decoration-none" 
+                   style="animation: pulse 2s infinite;">
+                    <i class="fas fa-rocket me-2"></i>Start Your Project
+                </a>
+                <div class="mt-4 text-white opacity-75">
+                    <p class="mb-2"><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</p>
+                    <p class="mb-0"><i class="fas fa-envelope me-2"></i>hello@digitalpro.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Advanced Animation and Interaction Scripts
+    document.addEventListener('DOMContentLoaded', function() {
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Advanced counter animation
+        function animateCounter(element, target, duration = 2000) {
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+        
+        // Trigger counter animation when stats section is visible
+function animateCounter(counter, target, suffix = '') {
+    let count = 0;
+    const duration = 2000; // total animation time in ms
+    const stepTime = Math.max(Math.floor(duration / target), 30);
+
+    const increment = () => {
+        count++;
+        if (count <= target) {
+            counter.innerText = count + suffix;
+            setTimeout(increment, stepTime);
+        }
+    };
+    increment();
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+            const counters = entry.target.querySelectorAll('.stat-number');
+            counters.forEach((counter, index) => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const suffix = counter.getAttribute('data-suffix') || '';
+                setTimeout(() => {
+                    animateCounter(counter, target, suffix);
+                }, index * 200);
+            });
+            entry.target.classList.add('animated');
+        }
+    });
+}, { threshold: 0.5 });
+
+const statsSection = document.querySelector('.stats-container');
+if (statsSection) {
+    statsObserver.observe(statsSection);
+}
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Enhanced navbar scroll effect
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+                navbar.style.backdropFilter = 'blur(20px)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            }
+            
+            // Hide/show navbar on scroll
+            if (scrollTop > lastScrollTop && scrollTop > 200) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            lastScrollTop = scrollTop;
+        });
+        
+        // Add loading animation
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+        
+        // Enhanced 3D card interactions
+        document.querySelectorAll('.service-card-3d, .project-card-3d, .team-card-3d').forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+            });
+        });
+    });
+</script>
+{% endblock %}

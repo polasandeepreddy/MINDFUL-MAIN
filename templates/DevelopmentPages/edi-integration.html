@@ -1,0 +1,1236 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}EDI Development & Integration - MindFul {% endblock %}
+
+{% block content %}
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #059669, #0891B2);
+            --secondary-gradient: linear-gradient(135deg, #DC2626, #EA580C);
+            --emerald: #059669;
+            --cyan: #0891B2;
+            --red: #DC2626;
+            --orange: #EA580C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+    
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.9), rgba(8, 145, 178, 0.9)), 
+                  url('https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg?auto=compress&cs=tinysrgb&w=1200');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .floating-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-circle, .geometric-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 10s infinite ease-in-out;
+    }
+
+    .floating-circle {
+      width: 60px;
+      height: 60px;
+      background: #ffffff;
+    }
+
+    .floating-circle:nth-child(1) {
+      top: 10%;
+      left: 15%;
+    }
+
+    .floating-circle:nth-child(2) {
+      bottom: 20%;
+      right: 10%;
+    }
+
+    .floating-circle:nth-child(3) {
+      top: 50%;
+      left: 75%;
+    }
+
+    .geometric-shape.triangle {
+      width: 0;
+      height: 0;
+      border-left: 30px solid transparent;
+      border-right: 30px solid transparent;
+      border-bottom: 60px solid white;
+      top: 70%;
+      left: 20%;
+    }
+
+    .geometric-shape.square {
+      width: 50px;
+      height: 50px;
+      background-color: white;
+      top: 30%;
+      right: 20%;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      margin-bottom: 30px;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 10px;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+.btn-outline-custom {
+      border: 2px solid #fff;
+      background: transparent;
+      color: #fff;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 10px;
+    }
+
+    .btn-outline-custom:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-icon {
+      font-size: 3rem;
+      color: #facc15;
+      margin-bottom: 20px;
+      animation: iconBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.25rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+
+      .btn-gradient, .btn-outline-custom {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: white;
+            position: relative;
+        }
+
+        .stat-item {
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--emerald);
+            transition: all 0.4s ease;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .stat-item:hover .stat-number {
+            color: var(--cyan);
+            text-shadow: 0 0 20px rgba(8, 145, 178, 0.3);
+        }
+
+        /* Platform Cards */
+        .platform-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            background: white;
+        }
+
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .platform-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-20px) rotateX(5deg);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .platform-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .platform-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .platform-card:hover .platform-icon::before {
+            opacity: 1;
+        }
+
+        .platform-card:hover .platform-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Service Cards */
+        .service-card {
+            transition: all 0.5s ease;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            background: white;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.05), rgba(8, 145, 178, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 20px rgba(5, 150, 105, 0.3);
+        }
+
+        /* Technology Badges */
+        .tech-badge {
+            background: linear-gradient(135deg, #D1FAE5, #CFFAFE);
+            color: #064E3B;
+            transition: all 0.3s ease;
+            border: 1px solid #A7F3D0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .tech-badge:hover::before {
+            left: 100%;
+        }
+
+        .tech-badge:hover {
+            background: linear-gradient(135deg, #A7F3D0, #A5F3FC);
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 8px 16px rgba(6, 78, 59, 0.2);
+        }
+
+        /* App Type Cards */
+        .app-type-card {
+            transition: all 0.5s ease;
+            overflow: hidden;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.9), rgba(8, 145, 178, 0.9));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+        }
+
+        .app-type-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .app-type-card:hover {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            transform: translateY(-15px) rotateY(5deg);
+        }
+
+        .app-type-card img {
+            transition: transform 0.5s ease;
+        }
+
+        .app-type-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Section Titles */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+            animation: underlineGrow 0.8s ease-out;
+        }
+
+        @keyframes underlineGrow {
+            0% { width: 0; }
+            100% { width: 80px; }
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary-gradient);
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: patternMove 20s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(60px) translateY(60px); }
+        }
+
+        /* Parallax Effect */
+        .parallax {
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Feature Check Animations */
+        .feature-check {
+            color: var(--emerald);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .feature-check:hover {
+            transform: scale(1.2) rotate(360deg);
+            color: var(--cyan);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .floating-stat {
+                position: static;
+                margin-top: 30px;
+                display: inline-block;
+            }
+            
+            .geometric-shape,
+            .floating-circle {
+                display: none;
+            }
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .circle-number {
+        width: 64px;
+        height: 64px;
+        background-color: #059669;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin: 0 auto;
+        }
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.fade-in:nth-child(1) { animation-delay: 0.1s; }
+.fade-in:nth-child(2) { animation-delay: 0.2s; }
+.fade-in:nth-child(3) { animation-delay: 0.3s; }
+.fade-in:nth-child(4) { animation-delay: 0.4s; }
+.fade-in:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+    </div>
+
+<!-- Hero Section -->
+<section class="hero-section d-flex align-items-center justify-content-center text-white pt-5 mt-5">
+    <div class="container hero-content text-center">
+        <div class="hero-icon mb-3">
+            <i class="fas fa-exchange-alt fa-3x text-warning"></i>
+        </div>
+        <h1 class="hero-title display-4 fw-bold mb-3">EDI Development & Integration</h1>
+        <p class="hero-subtitle lead mb-4">
+           Streamline business-to-business communications with robust EDI solutions. From X12 to EDIFACT standards, 
+           we build secure, compliant EDI systems that automate document exchange and improve supply chain efficiency.
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <button class="btn-gradient px-4 py-2 rounded-pill text-white border-0">
+                <i class="fas fa-link me-2"></i> Integrate EDI Systems
+            </button>
+            <button class="btn-outline-custom px-4 py-2 rounded-pill text-white border border-white">
+                <i class="fas fa-play me-2"></i> View EDI Solutions
+            </button>
+        </div>
+    </div>
+</section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2" data-target="1000">0+</div>
+                        <div class="text-muted fw-medium">EDI Transactions</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2">99.9%</div>
+                        <div class="text-muted fw-medium">Data Accuracy</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2" data-target="75">0%</div>
+                        <div class="text-muted fw-medium">Processing Speed</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2" data-target="100">0+</div>
+                        <div class="text-muted fw-medium">Trading Partners</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+<!-- Why Choose Us Section -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">Why Choose Our EDI Expertise</h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px;">
+        We combine deep EDI knowledge with modern integration patterns to deliver reliable, scalable B2B solutions
+      </p>
+    </div>
+    <div class="row justify-content-center g-4">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-file-earmark-text fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">EDI Standards</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-shield-check fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Compliance</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-diagram-3 fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Integration</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-speedometer2 fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Performance</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-eye fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Monitoring</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-headset fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">24/7 Support</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hover-effect {
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+  }
+  .hover-effect:hover {
+    background-color: #059669;
+    color: #fff !important;
+    transform: translateY(-5px);
+  }
+  .hover-effect:hover i {
+    color: #fff;
+  }
+</style>
+
+    <!-- EDI Services Section -->
+    <section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">EDI Development Services</h2>
+        <p class="lead text-muted mx-auto reveal" style="max-width: 600px;">
+            Comprehensive EDI solutions covering all aspects of electronic data interchange and B2B integration.
+        </p>
+        </div>
+        <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="100">
+            <div class="platform-icon bg-success mx-auto mb-4">
+                <i class="fas fa-file-alt fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">EDI Document Mapping</h3>
+            <p class="text-muted">Custom mapping solutions for X12, EDIFACT, and proprietary document formats with validation and transformation.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="200">
+            <div class="platform-icon bg-primary mx-auto mb-4">
+                <i class="fas fa-network-wired fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">VAN & AS2 Integration</h3>
+            <p class="text-muted">Secure communication protocols including VAN networks, AS2, SFTP, and HTTPS for reliable data exchange.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="300">
+            <div class="platform-icon bg-info mx-auto mb-4">
+                <i class="fas fa-cogs fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">ERP Integration</h3>
+            <p class="text-muted">Seamless integration with SAP, Oracle, Microsoft Dynamics, and other enterprise systems.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="400">
+            <div class="platform-icon bg-warning mx-auto mb-4">
+                <i class="fas fa-shield-alt fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Compliance & Security</h3>
+            <p class="text-muted">HIPAA, SOX, and industry-specific compliance with encryption, digital signatures, and audit trails.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="500">
+            <div class="platform-icon bg-danger mx-auto mb-4">
+                <i class="fas fa-chart-line fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">EDI Analytics</h3>
+            <p class="text-muted">Real-time monitoring, transaction tracking, and business intelligence for EDI operations.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="600">
+            <div class="platform-icon bg-secondary mx-auto mb-4">
+                <i class="fas fa-cloud fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Cloud EDI Solutions</h3>
+            <p class="text-muted">Scalable cloud-based EDI platforms with high availability and disaster recovery capabilities.</p>
+            </div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- EDI Standards Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">EDI Standards & Document Types</h2>
+                <p class="lead text-muted mx-auto reveal" style="max-width: 600px;">
+                    Comprehensive support for all major EDI standards and document types across various industries
+                </p>
+            </div>
+            <div class="row g-4">
+
+                <!-- Standard 1 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-right">
+                        <img src="https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="X12 Standards" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">ANSI X12 Standards</h3>
+                            <p class="text-muted mb-4">Complete support for X12 transaction sets including purchase orders, invoices, and acknowledgments.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        850 Purchase Orders
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        810 Invoices
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        855 Acknowledgments
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        856 Ship Notices
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standard 2 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-left">
+                        <img src="https://images.pexels.com/photos/1267338/pexels-photo-1267338.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="EDIFACT Standards" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">UN/EDIFACT Standards</h3>
+                            <p class="text-muted mb-4">International EDI standards for global trade including ORDERS, INVOIC, and DESADV messages.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        ORDERS Messages
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        INVOIC Documents
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        DESADV Notices
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        REMADV Payments
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standard 3 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-right">
+                        <img src="https://images.pexels.com/photos/95916/pexels-photo-95916.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Healthcare EDI" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Healthcare EDI (HIPAA)</h3>
+                            <p class="text-muted mb-4">HIPAA-compliant healthcare transactions including claims, eligibility, and remittance advice.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        837 Claims
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        270/271 Eligibility
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        835 Remittance
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        276/277 Status
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standard 4 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-left">
+                        <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Automotive EDI" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Automotive EDI</h3>
+                            <p class="text-muted mb-4">Specialized automotive industry standards including planning schedules and shipping instructions.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        830 Planning Schedules
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        862 Shipping Schedules
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        867 Product Transfers
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        997 Functional ACK
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standard 5 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-right">
+                        <img src="https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Retail EDI" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Retail EDI</h3>
+                            <p class="text-muted mb-4">Retail-specific transactions including item maintenance, price changes, and inventory reports.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        832 Price Catalogs
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        846 Inventory Inquiry
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        888 Item Maintenance
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        879 Price Changes
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standard 6 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-left">
+                        <img src="https://images.pexels.com/photos/159888/pexels-photo-159888.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Logistics EDI" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Logistics & Transportation</h3>
+                            <p class="text-muted mb-4">Transportation and logistics EDI including load tenders, carrier responses, and freight bills.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        204 Load Tenders
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        990 Carrier Responses
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        214 Transportation Status
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        210 Freight Bills
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section class="py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">EDI Technologies & Platforms</h2>
+            <p class="lead text-muted mb-5 mx-auto reveal" style="max-width: 600px;">
+                Industry-leading EDI platforms, communication protocols, and integration technologies for reliable B2B exchange.
+            </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3 mb-5 reveal">
+        <!-- EDI Platforms -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">IBM Sterling</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">SPS Commerce</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">TrueCommerce</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Cleo Integration</span>
+
+        <!-- Communication Protocols -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">AS2</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">SFTP</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">HTTPS</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">VAN Networks</span>
+
+        <!-- EDI Standards -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">ANSI X12</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">UN/EDIFACT</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">TRADACOMS</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">XML</span>
+
+        <!-- Integration Tools -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">MuleSoft</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">BizTalk Server</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Apache Camel</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Dell Boomi</span>
+
+        <!-- ERP Systems -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">SAP</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Oracle</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Microsoft Dynamics</span>
+
+        <!-- Cloud Platforms -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">AWS</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Azure</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Google Cloud</span>
+
+        <!-- Security -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">SSL/TLS</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Digital Certificates</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Encryption</span>
+    </div>
+
+    <div class="scroll-container">
+        <div class="scroll-item reveal" data-aos="fade-up" data-aos-delay="100">
+            <img src="https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                alt="Document Processing" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+            <h3 class="h5 fw-bold mb-2">Document Processing</h3>
+            <p class="text-muted">Automated EDI document validation and transformation</p>
+        </div>
+        <div class="scroll-item reveal" data-aos="fade-up" data-aos-delay="200">
+            <img src="https://images.pexels.com/photos/1267338/pexels-photo-1267338.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                alt="Real-time Monitoring" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+            <h3 class="h5 fw-bold mb-2">Real-time Monitoring</h3>
+            <p class="text-muted">Comprehensive transaction tracking and alerting</p>
+        </div>
+        <div class="scroll-item reveal" data-aos="fade-up" data-aos-delay="300">
+            <img src="https://images.pexels.com/photos/4386466/pexels-photo-4386466.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                alt="Secure Communication" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+            <h3 class="h5 fw-bold mb-2">Secure Communication</h3>
+            <p class="text-muted">Enterprise-grade security and compliance standards</p>
+        </div>
+        <div class="scroll-item reveal" data-aos="fade-up" data-aos-delay="400">
+            <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                alt="Scalable Architecture" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+            <h3 class="h5 fw-bold mb-2">Scalable Architecture</h3>
+            <p class="text-muted">High-volume transaction processing capabilities</p>
+        </div>
+    </div>
+    </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+            <h2 class="display-6 fw-bold text-dark mb-3">Our EDI Implementation Process</h2>
+            <p class="lead text-muted mx-auto" style="max-width: 700px;">
+                A proven methodology for EDI implementation that ensures compliance, reliability, and seamless integration
+            </p>
+            </div>
+
+            <div class="row text-center">
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">01</div>
+                <h5 class="fw-bold text-dark mb-2">Requirements Analysis</h5>
+                <p class="text-muted small">Analyze trading partner requirements and document specifications</p>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">02</div>
+                <h5 class="fw-bold text-dark mb-2">Mapping & Translation</h5>
+                <p class="text-muted small">Create document maps and translation rules for data conversion</p>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">03</div>
+                <h5 class="fw-bold text-dark mb-2">Integration Development</h5>
+                <p class="text-muted small">Build EDI integration with existing business systems</p>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">04</div>
+                <h5 class="fw-bold text-dark mb-2">Testing & Validation</h5>
+                <p class="text-muted small">Comprehensive testing with trading partners and certification</p>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">05</div>
+                <h5 class="fw-bold text-dark mb-2">Go-Live & Support</h5>
+                <p class="text-muted small">Production deployment with ongoing monitoring and support</p>
+            </div>
+            </div>
+        </div>
+    </section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container text-center text-white">
+        <div class="reveal">
+            <h2 class="display-5 fw-bold mb-4">Streamline Your B2B Communications</h2>
+            <p class="lead mb-5 mx-auto" style="max-width: 600px; color: rgba(255, 255, 255, 0.9);">
+                Transform your supply chain with robust EDI solutions. Reduce manual processes, improve accuracy, and accelerate business transactions.
+            </p>
+            <div class="d-flex flex-column flex-sm-row gap-4 justify-content-center">
+                <a href="{% url 'contact' %}" class="btn btn-gradient btn-lg px-5 py-3 rounded-pill fw-semibold">
+                    <i class="fas fa-exchange-alt me-2"></i>
+                    Start EDI Integration
+                </a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-custom btn-lg px-5 py-3 rounded-pill fw-semibold">
+                    <i class="fas fa-calendar me-2"></i>
+                    Schedule Consultation
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Hide loading overlay
+        window.addEventListener('load', () => {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            setTimeout(() => {
+                loadingOverlay.classList.add('hidden');
+            }, 1000);
+        });
+
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Counter animation for stats
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number[data-target]');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current) + (counter.textContent.includes('%') ? '%' : '+');
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.textContent = target + (counter.textContent.includes('%') ? '%' : '+');
+                    }
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCounter();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                
+                observer.observe(counter);
+            });
+        }
+
+        animateCounters();
+
+        // Auto scroll for showcase
+        const scrollContainer = document.querySelector('.scroll-container');
+        if (scrollContainer) {
+            setInterval(() => {
+                scrollContainer.scrollBy({
+                    left: scrollContainer.clientWidth,
+                    behavior: 'smooth'
+                });
+
+                if (scrollContainer.scrollLeft + scrollContainer.clientWidth >= scrollContainer.scrollWidth - 10) {
+                    setTimeout(() => {
+                        scrollContainer.scrollTo({ left: 0, behavior: 'smooth' });
+                    }, 1000);
+                }
+            }, 4000);
+        }
+
+    </script>
+
+{% endblock %}

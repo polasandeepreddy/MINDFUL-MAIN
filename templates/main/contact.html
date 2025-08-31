@@ -1,0 +1,401 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Contact Us - Mindful Products{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section d-flex align-items-center" style="min-height: 60vh;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-3">
+                    <i class="fas fa-envelope me-2"></i>Get In Touch
+                </span>
+                <h1 class="display-3 fw-bold text-white mb-4">Contact Us</h1>
+                <p class="lead text-white-50">
+                    Ready to start your next digital project? Let's discuss how we can help bring your vision to life.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <!-- Contact Information -->
+            <div class="col-lg-6 mb-5" data-aos="fade-right">
+                <h3 class="fw-bold mb-4">Let's Start a Conversation</h3>
+                <p class="text-muted mb-5">
+                    We'd love to hear about your project and discuss how our expertise can help you achieve your goals. 
+                    Reach out to us through any of the channels below or fill out the contact form.
+                </p>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="d-flex align-items-start">
+                            <div class="service-icon me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold">Email</h6>
+                                <p class="text-muted mb-0">
+                                    {% if company_info %}
+                                        {{ company_info.email }}
+                                    {% else %}
+                                        hello@mindfulproducts.com
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-4">
+                        <div class="d-flex align-items-start">
+                            <div class="service-icon me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold">Phone</h6>
+                                <p class="text-muted mb-0">
+                                    {% if company_info %}
+                                        {{ company_info.phone }}
+                                    {% else %}
+                                        +1 (555) 123-4567
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-12 mb-4">
+                        <div class="d-flex align-items-start">
+                            <div class="service-icon me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold">Location</h6>
+                                <p class="text-muted mb-0">
+                                    {% if company_info %}
+                                        {{ company_info.address }}
+                                    {% else %}
+                                        Remote & On-site Services Available
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="mt-4">
+                    <h6 class="fw-bold mb-3">Follow Us</h6>
+                    <div class="social-links">
+                        {% if company_info %}
+                            {% if company_info.linkedin_url %}
+                                <a href="{{ company_info.linkedin_url }}"><i class="fab fa-linkedin"></i></a>
+                            {% endif %}
+                            {% if company_info.twitter_url %}
+                                <a href="{{ company_info.twitter_url }}"><i class="fab fa-twitter"></i></a>
+                            {% endif %}
+                            {% if company_info.github_url %}
+                                <a href="{{ company_info.github_url }}"><i class="fab fa-github"></i></a>
+                            {% endif %}
+                            {% if company_info.facebook_url %}
+                                <a href="{{ company_info.facebook_url }}"><i class="fab fa-facebook"></i></a>
+                            {% endif %}
+                        {% else %}
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="bg-light rounded-4 p-5">
+                    <h4 class="fw-bold mb-4">Send us a Message</h4>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-5 fw-bold mb-4">Frequently Asked Questions</h2>
+            <p class="lead text-muted">
+                Here are some common questions we get from our clients.
+            </p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                How long does a typical project take?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Project timelines vary depending on complexity and scope. Simple websites typically take 4-6 weeks, 
+                                while complex web applications or mobile apps can take 3-6 months. We provide detailed timelines 
+                                during our initial consultation.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                What technologies do you specialize in?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We specialize in modern web technologies including React, Vue.js, Node.js, Python, Django, 
+                                mobile development with React Native and Flutter, cloud services (AWS, Azure, GCP), 
+                                and data solutions with Python and machine learning frameworks.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Do you provide ongoing support and maintenance?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, we offer comprehensive support and maintenance packages. This includes regular updates, 
+                                security patches, performance monitoring, backup services, and technical support. 
+                                We believe in long-term partnerships with our clients.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                What is your development process?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Our process includes: 1) Discovery and planning phase, 2) Design and prototyping, 
+                                3) Development with regular client updates, 4) Testing and quality assurance, 
+                                5) Deployment and launch, 6) Ongoing support and maintenance. We use agile methodologies 
+                                to ensure transparency and flexibility throughout the project.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+```python file="scripts/create_sample_data.py"
+import os
+import django
+import sys
+
+# Add the project directory to the Python path
+sys.path.append('/path/to/your/project')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'company_website.settings')
+django.setup()
+
+from main.models import *
+from django.contrib.auth.models import User
+
+def create_sample_data():
+    """Create sample data for the website"""
+    
+    # Create Company Info
+    company_info, created = CompanyInfo.objects.get_or_create(
+        name="Mindful Products",
+        defaults={
+            'tagline': 'Digital Innovation',
+            'description': 'We are a forward-thinking digital agency specializing in creating powerful, scalable solutions that transform businesses.',
+            'email': 'hello@mindfulproducts.com',
+            'phone': '+1 (555) 123-4567',
+            'address': 'Remote & On-site Services Available',
+            'linkedin_url': 'https://linkedin.com/company/mindfulproducts',
+            'twitter_url': 'https://twitter.com/mindfulproducts',
+            'github_url': 'https://github.com/mindfulproducts',
+        }
+    )
+    
+    # Create Services
+    services_data = [
+        {
+            'title': 'Mobile Applications',
+            'category': 'mobile',
+            'description': 'Native and cross-platform mobile solutions that deliver exceptional user experiences.',
+            'detailed_description': '<p>We create powerful mobile applications for iOS and Android platforms using the latest technologies and best practices.</p>',
+            'icon': 'mobile-alt',
+            'features': ['iOS & Android Development', 'React Native & Flutter', 'App Store Optimization', 'Push Notifications'],
+            'technologies': ['Swift', 'Kotlin', 'React Native', 'Flutter'],
+            'starting_price': 15000,
+            'timeline': '8-16 weeks',
+            'is_featured': True,
+        },
+        {
+            'title': 'Web Applications',
+            'category': 'web',
+            'description': 'Modern, scalable web applications built with cutting-edge technologies.',
+            'detailed_description': '<p>Custom web applications that are fast, secure, and scalable.</p>',
+            'icon': 'globe',
+            'features': ['Responsive Design', 'Progressive Web Apps', 'E-commerce Solutions', 'CMS Integration'],
+            'technologies': ['React', 'Vue.js', 'Node.js', 'Python', 'Django'],
+            'starting_price': 10000,
+            'timeline': '6-12 weeks',
+            'is_featured': True,
+        },
+        {
+            'title': 'Data Scraping & Analytics',
+            'category': 'data',
+            'description': 'Automated data extraction and intelligent analytics solutions.',
+            'detailed_description': '<p>Extract valuable insights from web data with our advanced scraping and analytics solutions.</p>',
+            'icon': 'database',
+            'features': ['Web Scraping', 'Data Processing', 'Real-time Analytics', 'Machine Learning'],
+            'technologies': ['Python', 'Scrapy', 'Pandas', 'TensorFlow'],
+            'starting_price': 5000,
+            'timeline': '4-8 weeks',
+            'is_featured': True,
+        },
+    ]
+    
+    for service_data in services_data:
+        service, created = Service.objects.get_or_create(
+            title=service_data['title'],
+            defaults=service_data
+        )
+        if created:
+            print(f"Created service: {service.title}")
+    
+    # Create Team Members
+    team_data = [
+        {
+            'name': 'Alex Rodriguez',
+            'role': 'Founder & CEO',
+            'bio': 'Full-stack developer with 10+ years of experience in building scalable digital solutions.',
+            'skills': ['Strategic Planning', 'Full-Stack Development', 'Team Leadership'],
+            'email': 'alex@mindfulproducts.com',
+            'is_featured': True,
+            'order': 1,
+        },
+        {
+            'name': 'Sarah Chen',
+            'role': 'Lead Mobile Developer',
+            'bio': 'Mobile app specialist with expertise in React Native, Flutter, and native development.',
+            'skills': ['React Native', 'Flutter', 'iOS/Android'],
+            'email': 'sarah@mindfulproducts.com',
+            'is_featured': True,
+            'order': 2,
+        },
+        {
+            'name': 'Marcus Johnson',
+            'role': 'Senior Backend Engineer',
+            'bio': 'Backend architecture expert specializing in scalable APIs and cloud infrastructure.',
+            'skills': ['Node.js', 'Python', 'AWS/Azure'],
+            'email': 'marcus@mindfulproducts.com',
+            'is_featured': True,
+            'order': 3,
+        },
+    ]
+    
+    for member_data in team_data:
+        member, created = TeamMember.objects.get_or_create(
+            email=member_data['email'],
+            defaults=member_data
+        )
+        if created:
+            print(f"Created team member: {member.name}")
+    
+    # Create Projects
+    projects_data = [
+        {
+            'title': 'E-Commerce Mobile App',
+            'category': 'mobile',
+            'description': 'A comprehensive mobile shopping application with advanced features.',
+            'detailed_description': '<p>Complete e-commerce solution with payment integration and user management.</p>',
+            'technologies': ['React Native', 'Node.js', 'MongoDB', 'Stripe'],
+            'client_name': 'Fashion Retailer',
+            'duration': '4 months',
+            'results': ['300% increase in mobile sales', '4.8★ app store rating', '50K+ downloads'],
+            'is_featured': True,
+        },
+        {
+            'title': 'Real Estate Platform',
+            'category': 'web',
+            'description': 'Modern web platform for property listings with advanced search capabilities.',
+            'detailed_description': '<p>Full-featured real estate platform with virtual tours and CRM integration.</p>',
+            'technologies': ['React', 'Python', 'PostgreSQL', 'AWS'],
+            'client_name': 'PropTech Startup',
+            'duration': '6 months',
+            'results': ['10,000+ property listings', '40% faster search', '200+ active agents'],
+            'is_featured': True,
+        },
+    ]
+    
+    for project_data in projects_data:
+        project, created = Project.objects.get_or_create(
+            title=project_data['title'],
+            defaults=project_data
+        )
+        if created:
+            print(f"Created project: {project.title}")
+    
+    # Create Job Vacancies
+    jobs_data = [
+        {
+            'title': 'Senior Full Stack Developer',
+            'department': 'Engineering',
+            'location': 'Remote',
+            'employment_type': 'full_time',
+            'description': '<p>We are looking for a senior full stack developer to join our growing team.</p>',
+            'requirements': ['5+ years experience', 'React/Node.js expertise', 'Strong problem-solving skills'],
+            'benefits': ['Competitive salary', 'Health insurance', 'Remote work', 'Professional development'],
+            'salary_range': '$80,000 - $120,000',
+        },
+        {
+            'title': 'Mobile App Developer',
+            'department': 'Engineering',
+            'location': 'Remote',
+            'employment_type': 'full_time',
+            'description': '<p>Join our mobile team to build amazing iOS and Android applications.</p>',
+            'requirements': ['3+ years mobile development', 'React Native or Flutter', 'App Store experience'],
+            'benefits': ['Competitive salary', 'Health insurance', 'Remote work', 'Latest devices'],
+            'salary_range': '$70,000 - $100,000',
+        },
+    ]
+    
+    for job_data in jobs_data:
+        job, created = JobVacancy.objects.get_or_create(
+            title=job_data['title'],
+            defaults=job_data
+        )
+        if created:
+            print(f"Created job: {job.title}")
+    
+    print("Sample data created successfully!")
+
+if __name__ == '__main__':
+    create_sample_data()

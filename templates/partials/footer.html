@@ -1,0 +1,93 @@
+<!-- Footer -->
+<footer class="footer section-padding text-white" style="background-color: #111;">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- Brand & Description -->
+      <div class="col-lg-4 col-md-6">
+        <div class="d-flex align-items-center mb-3">
+          <div class="service-icon bg-gradient me-3 d-flex justify-content-center align-items-center rounded-circle" style="width: 50px; height: 50px; font-size: 1.2rem;">
+            <i class="fas fa-code text-white"></i>
+          </div>
+          <div>
+            <h5 class="mb-0 fw-bold">Mindful Products</h5>
+            <small class="text-secondary">Digital Innovation</small>
+          </div>
+        </div>
+        <p class="text-secondary mt-3">
+          Creating powerful digital platforms with purpose and precision. Transform your business with our expert development services.
+        </p>
+        <div class="social-links mt-3">
+          <a href="#" class="text-secondary me-3 fs-5"><i class="fab fa-linkedin"></i></a>
+          <a href="#" class="text-secondary me-3 fs-5"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-secondary me-3 fs-5"><i class="fab fa-github"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="text-white mb-3">Services</h6>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'services' %}?category=mobile" class="text-secondary text-decoration-none">Mobile Apps</a></li>
+          <li><a href="{% url 'services' %}?category=web" class="text-secondary text-decoration-none">Web Apps</a></li>
+          <li><a href="{% url 'services' %}?category=data" class="text-secondary text-decoration-none">Data Solutions</a></li>
+          <li><a href="{% url 'services' %}?category=cloud" class="text-secondary text-decoration-none">Cloud Solutions</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="text-white mb-3">Company</h6>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'about' %}" class="text-secondary text-decoration-none">About Us</a></li>
+          <li><a href="{% url 'team' %}" class="text-secondary text-decoration-none">Team</a></li>
+          <li><a href="{% url 'careers' %}" class="text-secondary text-decoration-none">Careers</a></li>
+          <li><a href="{% url 'blog' %}" class="text-secondary text-decoration-none">Blog</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-lg-4 col-md-6">
+        <h6 class="text-white mb-3">Newsletter</h6>
+        <p class="text-secondary">Subscribe to get the latest updates and insights.</p>
+        <form id="newsletter-form" class="d-flex">
+          {% csrf_token %}
+          <input type="email" name="email" class="form-control me-2 rounded-pill" placeholder="Your email" required>
+          <button type="submit" class="btn btn-gradient rounded-pill px-4">Subscribe</button>
+        </form>
+      </div>
+
+    </div>
+
+    <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <p class="text-secondary mb-0">&copy; 2025 <strong>Mindful Products</strong>. All rights reserved.</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <p class="text-secondary mb-0">Built with purpose and precision.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+    .btn-gradient {
+  background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+  color: white;
+  border: none;
+  transition: background 0.3s ease;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(135deg, #0072ff 0%, #00c6ff 100%);
+  color: white;
+}
+
+.footer .social-links a:hover {
+  color: #ffffff;
+  transform: scale(1.1);
+}
+</style>

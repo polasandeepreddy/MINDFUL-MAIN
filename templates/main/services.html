@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Services - Mindful Products{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section d-flex align-items-center pt-5 mt-5" style="min-height: 60vh;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-3">
+                    <i class="fas fa-cogs me-2"></i>Our Services
+                </span>
+                <h1 class="display-3 fw-bold text-white mb-4">Comprehensive Digital Solutions</h1>
+                <p class="lead text-white-50">
+                    From concept to deployment, we provide end-to-end digital services that transform your business and drive sustainable growth.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Filter -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-4 d-flex justify-content-center flex-wrap gap-2">
+      <a href="all-posts.html" class="btn btn-primary text-white rounded-pill px-4">All Posts</a>
+      <a href="web-development.html" class="btn btn-outline-secondary rounded-pill px-4">Web Development</a>
+      <a href="mobile-development.html" class="btn btn-outline-secondary rounded-pill px-4">Mobile Development</a>
+      <a href="data-science.html" class="btn btn-outline-secondary rounded-pill px-4">Data Science</a>
+      <a href="devops.html" class="btn btn-outline-secondary rounded-pill px-4">DevOps</a>
+      <a href="design.html" class="btn btn-outline-secondary rounded-pill px-4">Design</a>
+      <a href="security.html" class="btn btn-outline-secondary rounded-pill px-4">Security</a>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- Services Grid -->
+
+
+<!-- CTA Section -->
+<section class="section-padding gradient-bg">
+    <div class="container">
+        <div class="text-center" data-aos="fade-up">
+            <h2 class="display-4 fw-bold text-white mb-4">Need a Custom Solution?</h2>
+            <p class="lead text-white-50 mb-5">
+                Don't see exactly what you're looking for? We specialize in creating custom digital solutions tailored to your unique business needs.
+            </p>
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                <a href="{% url 'contact' %}" class="btn btn-warning btn-lg px-5">
+                    <i class="fas fa-comments me-2"></i>Discuss Your Project
+                </a>
+                <a href="{% url 'portfolio' %}" class="btn btn-outline-light btn-lg px-5">
+                    <i class="fas fa-eye me-2"></i>View Our Work
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

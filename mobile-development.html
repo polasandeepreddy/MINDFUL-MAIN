@@ -1,0 +1,1204 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %}Mobile Development - TechSolutions{% endblock %}
+
+{% block content %}
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #059669, #1d4ed8);
+            --secondary-gradient: linear-gradient(135deg, #ea580c, #dc2626);
+            --emerald: #059669;
+            --blue: #1d4ed8;
+            --orange: #ea580c;
+            --red: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Advanced Hero Section */
+        .hero-section {
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(234,88,12,0.1) 0%, transparent 50%);
+            animation: backgroundMove 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundMove {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-circle:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+            background: rgba(234, 88, 12, 0.1);
+        }
+
+        .floating-circle:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 30%;
+            left: 70%;
+            animation-delay: 4s;
+            background: rgba(29, 78, 216, 0.1);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(10px) rotate(240deg); }
+        }
+
+        /* Geometric Shapes */
+        .geometric-shape {
+            position: absolute;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: rotate 15s linear infinite;
+        }
+
+        .geometric-shape.triangle {
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 35px solid rgba(255, 255, 255, 0.1);
+            top: 40%;
+            left: 20%;
+            animation-delay: 1s;
+        }
+
+        .geometric-shape.square {
+            width: 40px;
+            height: 40px;
+            top: 70%;
+            right: 25%;
+            animation-delay: 3s;
+            background: rgba(234, 88, 12, 0.1);
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Hero Content Animations */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleSlideIn 1.2s ease-out;
+        }
+
+        @keyframes titleSlideIn {
+            0% { 
+                opacity: 0; 
+                transform: translateY(50px) scale(0.9); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            animation: subtitleSlideIn 1.2s ease-out 0.3s both;
+        }
+
+        @keyframes subtitleSlideIn {
+            0% { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Enhanced Buttons */
+        .btn-gradient {
+            background: var(--secondary-gradient);
+            border: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            transform: translateY(0);
+            animation: buttonSlideIn 1.2s ease-out 0.6s both;
+        }
+
+        .btn-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-gradient:hover::before {
+            left: 100%;
+        }
+
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(234, 88, 12, 0.4);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: buttonSlideIn 1.2s ease-out 0.8s both;
+        }
+
+        .btn-outline-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: white;
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-outline-custom:hover::before {
+            width: 100%;
+        }
+
+        .btn-outline-custom:hover {
+            color: var(--emerald);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes buttonSlideIn {
+            0% { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Hero Image */
+        .hero-image {
+            position: relative;
+            animation: imageFloat 1.5s ease-out 0.4s both;
+        }
+
+        @keyframes imageFloat {
+            0% { 
+                opacity: 0; 
+                transform: translateX(50px) scale(0.9); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateX(0) scale(1); 
+            }
+        }
+
+        .hero-image img {
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        /* Floating Statistics Card */
+        .floating-stat {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            background: var(--secondary-gradient);
+            color: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(234, 88, 12, 0.4);
+            animation: statFloat 4s ease-in-out infinite, statSlideIn 1.5s ease-out 1s both;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes statFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        @keyframes statSlideIn {
+            0% { 
+                opacity: 0; 
+                transform: translateX(30px) scale(0.8); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateX(0) scale(1); 
+            }
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: white;
+            position: relative;
+        }
+
+        .stat-item {
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--emerald);
+            transition: all 0.4s ease;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .stat-item:hover .stat-number {
+            color: var(--blue);
+            text-shadow: 0 0 20px rgba(29, 78, 216, 0.3);
+        }
+
+        /* Platform Cards */
+        .platform-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            background: white;
+        }
+
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .platform-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-20px) rotateX(5deg);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .platform-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .platform-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .platform-card:hover .platform-icon::before {
+            opacity: 1;
+        }
+
+        .platform-card:hover .platform-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Service Cards */
+        .service-card {
+            transition: all 0.5s ease;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            background: white;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.05), rgba(29, 78, 216, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 20px rgba(5, 150, 105, 0.3);
+        }
+
+        /* Technology Badges */
+        .tech-badge {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            color: #166534;
+            transition: all 0.3s ease;
+            border: 1px solid #bbf7d0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .tech-badge:hover::before {
+            left: 100%;
+        }
+
+        .tech-badge:hover {
+            background: linear-gradient(135deg, #bbf7d0, #a7f3d0);
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 8px 16px rgba(22, 101, 52, 0.2);
+        }
+
+        /* App Type Cards */
+        .app-type-card {
+            transition: all 0.5s ease;
+            overflow: hidden;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.9), rgba(29, 78, 216, 0.9));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+        }
+
+        .app-type-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .app-type-card:hover {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            transform: translateY(-15px) rotateY(5deg);
+        }
+
+        .app-type-card img {
+            transition: transform 0.5s ease;
+        }
+
+        .app-type-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Section Titles */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+            animation: underlineGrow 0.8s ease-out;
+        }
+
+        @keyframes underlineGrow {
+            0% { width: 0; }
+            100% { width: 80px; }
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary-gradient);
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: patternMove 20s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(60px) translateY(60px); }
+        }
+
+        /* Parallax Effect */
+        .parallax {
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Feature Check Animations */
+        .feature-check {
+            color: var(--emerald);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .feature-check:hover {
+            transform: scale(1.2) rotate(360deg);
+            color: var(--blue);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .floating-stat {
+                position: static;
+                margin-top: 30px;
+                display: inline-block;
+            }
+            
+            .geometric-shape,
+            .floating-circle {
+                display: none;
+            }
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <!-- Floating Elements -->
+        <div class="floating-elements">
+            <div class="floating-circle"></div>
+            <div class="floating-circle"></div>
+            <div class="floating-circle"></div>
+            <div class="geometric-shape triangle"></div>
+            <div class="geometric-shape square"></div>
+        </div>
+
+        <div class="container hero-content">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="fas fa-mobile-alt fa-4x text-warning me-4" style="animation: iconBounce 2s ease-in-out infinite;"></i>
+                        <h1 class="hero-title mb-0">Mobile Development</h1>
+                    </div>
+                    <p class="hero-subtitle mb-5">
+                        Build powerful, engaging mobile applications that connect with your users on iOS and Android platforms. From concept to app store success.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-4">
+                        <button class="btn btn-gradient btn-lg px-5 py-3 rounded-pill fw-semibold">
+                            <i class="fas fa-rocket me-2"></i>
+                            Build Your App
+                        </button>
+                        <button class="btn btn-outline-custom btn-lg px-5 py-3 rounded-pill fw-semibold">
+                            <i class="fas fa-play me-2"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image position-relative">
+                        <img src="https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                             alt="Mobile Development" class="img-fluid">
+                        <div class="floating-stat">
+                            <div class="h3 fw-bold mb-1" id="appsBuilt">200+</div>
+                            <div class="small">Apps Built</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2" data-target="500">0+</div>
+                        <div class="text-muted fw-medium">Projects Completed</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2" data-target="150">0+</div>
+                        <div class="text-muted fw-medium">Happy Clients</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2" data-target="98">0%</div>
+                        <div class="text-muted fw-medium">Success Rate</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2">24/7</div>
+                        <div class="text-muted fw-medium">Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platforms Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">Platforms We Support</h2>
+                <p class="lead text-muted mx-auto reveal" style="max-width: 600px;">
+                    We develop for all major mobile platforms with expertise in both native and cross-platform solutions
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="100">
+                        <div class="platform-icon bg-primary mx-auto mb-4">
+                            <i class="fab fa-apple fa-3x text-white"></i>
+                        </div>
+                        <h3 class="h4 fw-bold mb-3">iOS Development</h3>
+                        <p class="text-muted">Native iOS apps using Swift and Objective-C for optimal performance and user experience.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="200">
+                        <div class="platform-icon bg-success mx-auto mb-4">
+                            <i class="fab fa-android fa-3x text-white"></i>
+                        </div>
+                        <h3 class="h4 fw-bold mb-3">Android Development</h3>
+                        <p class="text-muted">Native Android apps using Kotlin and Java with Material Design principles.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="300">
+                        <div class="platform-icon bg-info mx-auto mb-4">
+                            <i class="fas fa-code fa-3x text-white"></i>
+                        </div>
+                        <h3 class="h4 fw-bold mb-3">Cross-Platform</h3>
+                        <p class="text-muted">React Native and Flutter apps that work seamlessly across both platforms.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Types Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">Types of Apps We Build</h2>
+                <p class="lead text-muted mx-auto reveal" style="max-width: 600px;">
+                    From simple utility apps to complex enterprise solutions, we have experience across all industries
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-right">
+                        <img src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                             class="card-img-top" alt="E-commerce Apps" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">E-commerce Apps</h3>
+                            <p class="text-muted mb-4">Complete shopping solutions with payment integration and inventory management.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Payment Gateway
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Order Tracking
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Push Notifications
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Analytics
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-left">
+                        <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                             class="card-img-top" alt="Social Apps" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Social & Communication</h3>
+                            <p class="text-muted mb-4">Connect people with messaging, social features, and real-time communication.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Real-time Chat
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Media Sharing
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        User Profiles
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Social Features
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">Our Mobile Development Services</h2>
+                <p class="lead text-muted mx-auto reveal" style="max-width: 600px;">
+                    Comprehensive mobile app development services from ideation to app store success
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card h-100 p-4 reveal" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="service-icon bg-warning bg-opacity-20">
+                            <i class="fas fa-lightbulb fa-2x text-warning"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">App Strategy</h3>
+                        <p class="text-muted mb-3">Strategic planning and market research for your mobile app success.</p>
+                        <div class="small">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="feature-check me-2">✓</span>
+                                Market Research
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="feature-check me-2">✓</span>
+                                Competitor Analysis
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="feature-check me-2">✓</span>
+                                User Journey Mapping
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card h-100 p-4 reveal" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="service-icon bg-info bg-opacity-20">
+                            <i class="fas fa-palette fa-2x text-info"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">UI/UX Design</h3>
+                        <p class="text-muted mb-3">Beautiful, intuitive designs that users love and engage with.</p>
+                        <div class="small">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="feature-check me-2">✓</span>
+                                Wireframing
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="feature-check me-2">✓</span>
+                                Prototyping
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="feature-check me-2">✓</span>
+                                User Testing
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card h-100 p-4 reveal" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="service-icon bg-primary bg-opacity-20">
+                            <i class="fas fa-code fa-2x text-primary"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Development</h3>
+                        <p class="text-muted mb-3">Expert development using the latest technologies and best practices.</p>
+                        <div class="small">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="feature-check me-2">✓</span>
+                                Native Development
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="feature-check me-2">✓</span>
+                                Cross-Platform
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="feature-check me-2">✓</span>
+                                API Integration
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card h-100 p-4 reveal" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="service-icon bg-success bg-opacity-20">
+                            <i class="fas fa-rocket fa-2x text-success"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">App Store Launch</h3>
+                        <p class="text-muted mb-3">Complete app store optimization and launch support.</p>
+                        <div class="small">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="feature-check me-2">✓</span>
+                                Store Optimization
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="feature-check me-2">✓</span>
+                                Launch Strategy
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="feature-check me-2">✓</span>
+                                Marketing Support
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section class="py-5 bg-white">
+        <div class="container text-center">
+            <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">Technologies & Frameworks</h2>
+            <p class="lead text-muted mb-5 mx-auto reveal" style="max-width: 600px;">
+                We use the latest mobile development technologies to create high-performance, scalable applications.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mb-5 reveal">
+                <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">React Native</span>
+                <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Flutter</span>
+                <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Swift</span>
+                <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Kotlin</span>
+                <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Firebase</span>
+                <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Node.js</span>
+                <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">MongoDB</span>
+                <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">AWS</span>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="reveal" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://images.pexels.com/photos/147413/twitter-facebook-together-exchange-of-information-147413.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                             alt="Mobile UI/UX" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+                        <h3 class="h5 fw-bold mb-2">Mobile UI/UX</h3>
+                        <p class="text-muted">Intuitive interfaces designed for mobile interactions</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="reveal" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                             alt="App Performance" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+                        <h3 class="h5 fw-bold mb-2">Performance</h3>
+                        <p class="text-muted">Optimized for speed and battery efficiency</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="reveal" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://images.pexels.com/photos/4386466/pexels-photo-4386466.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                             alt="App Security" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+                        <h3 class="h5 fw-bold mb-2">Security</h3>
+                        <p class="text-muted">Enterprise-grade security and data protection</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container text-center text-white">
+            <div class="reveal">
+                <h2 class="display-5 fw-bold mb-4">Ready to Launch Your Mobile App?</h2>
+                <p class="lead mb-5 mx-auto" style="max-width: 600px; color: rgba(255, 255, 255, 0.9);">
+                    Transform your idea into a successful mobile application that users love and engage with daily.
+                </p>
+                <div class="d-flex flex-column flex-sm-row gap-4 justify-content-center">
+                    <button class="btn btn-gradient btn-lg px-5 py-3 rounded-pill fw-semibold">
+                        <i class="fas fa-rocket me-2"></i>
+                        Start Your App Project
+                    </button>
+                    <button class="btn btn-outline-custom btn-lg px-5 py-3 rounded-pill fw-semibold">
+                        <i class="fas fa-calendar me-2"></i>
+                        Schedule Consultation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Hide loading overlay
+        window.addEventListener('load', () => {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            setTimeout(() => {
+                loadingOverlay.classList.add('hidden');
+            }, 1000);
+        });
+
+        // Icon bounce animation
+        const iconBounceStyle = document.createElement('style');
+        iconBounceStyle.textContent = `
+            @keyframes iconBounce {
+                0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+                40% { transform: translateY(-10px); }
+                60% { transform: translateY(-5px); }
+            }
+        `;
+        document.head.appendChild(iconBounceStyle);
+
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Check on page load
+
+        // Counter animation for stats
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number[data-target]');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current) + (counter.textContent.includes('%') ? '%' : '+');
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.textContent = target + (counter.textContent.includes('%') ? '%' : '+');
+                    }
+                };
+                
+                // Start animation when element is visible
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCounter();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                
+                observer.observe(counter);
+            });
+        }
+
+        // Initialize counter animations
+        animateCounters();
+
+        // Parallax effect
+        function parallaxEffect() {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax');
+            
+            parallaxElements.forEach(element => {
+                const speed = element.dataset.speed || 0.5;
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        }
+
+        window.addEventListener('scroll', parallaxEffect);
+
+        // Enhanced button hover effects
+        const buttons = document.querySelectorAll('.btn-gradient, .btn-outline-custom');
+        buttons.forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.animation = 'none';
+                this.offsetHeight; // Trigger reflow
+                this.style.animation = null;
+            });
+        });
+
+        // Tech badge stagger animation
+        const techBadges = document.querySelectorAll('.tech-badge');
+        techBadges.forEach((badge, index) => {
+            badge.style.animationDelay = `${index * 0.1}s`;
+            badge.addEventListener('mouseenter', function() {
+                this.style.animationDelay = '0s';
+            });
+        });
+
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Dynamic gradient background animation
+        let gradientAngle = 135;
+        setInterval(() => {
+            gradientAngle += 1;
+            if (gradientAngle > 225) gradientAngle = 135;
+            
+            const heroSection = document.querySelector('.hero-section');
+            const ctaSection = document.querySelector('.cta-section');
+            
+            if (heroSection) {
+                heroSection.style.background = `linear-gradient(${gradientAngle}deg, #059669, #1d4ed8)`;
+            }
+            if (ctaSection) {
+                ctaSection.style.background = `linear-gradient(${gradientAngle}deg, #059669, #1d4ed8)`;
+            }
+        }, 100);
+    </script>
+{% endblock %}

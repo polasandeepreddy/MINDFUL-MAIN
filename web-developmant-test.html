@@ -1,0 +1,1131 @@
+{% extends 'base.html' %}
+
+{% block title %}Premium Digital Solutions - Transform Your Business{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 3D and Animation Styles */
+    .floating-animation {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0% { transform: translateY(0px) rotateY(0deg); }
+        50% { transform: translateY(-20px) rotateY(10deg); }
+        100% { transform: translateY(0px) rotateY(0deg); }
+    }
+    
+    .card-3d {
+        transform-style: preserve-3d;
+        transition: all 0.4s ease;
+    }
+    
+    .card-3d:hover {
+        transform: rotateY(10deg) rotateX(5deg) translateZ(20px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .service-icon-3d {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        transition: all 0.3s ease;
+        transform-style: preserve-3d;
+    }
+    
+    .service-icon-3d:hover {
+        transform: rotateY(180deg) scale(1.1);
+    }
+    
+    .service-icon-3d i {
+        font-size: 2rem;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    
+    .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .gradient-bg::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="1" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        animation: grain 20s linear infinite;
+    }
+    
+    @keyframes grain {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(-100px, -100px); }
+    }
+    
+    .hero-3d-element {
+        position: absolute;
+        opacity: 0.1;
+        animation: rotate3d 20s linear infinite;
+    }
+    
+    @keyframes rotate3d {
+        0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+        100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+    }
+    
+    .stats-counter {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #fbbf24;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .project-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        transform-style: preserve-3d;
+        transition: all 0.4s ease;
+    }
+    
+    .project-card:hover {
+        transform: rotateY(-5deg) rotateX(5deg) translateZ(10px);
+    }
+    
+    .project-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+        color: white;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+    
+    .project-card:hover .project-overlay {
+        opacity: 1;
+    }
+    
+    .testimonial-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+    
+    .testimonial-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .team-member-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        transition: all 0.4s ease;
+    }
+    
+    .team-member-card:hover {
+        transform: scale(1.05) rotateY(5deg);
+    }
+    
+    .social-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0,0,0,0.8));
+        padding: 2rem;
+        transform: translateY(100%);
+        transition: all 0.3s ease;
+    }
+    
+    .team-member-card:hover .social-overlay {
+        transform: translateY(0);
+    }
+    
+    .social-links a {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-align: center;
+        line-height: 40px;
+        border-radius: 50%;
+        margin: 0 5px;
+        transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+        background: #fbbf24;
+        transform: translateY(-5px);
+    }
+    
+    .pulse-animation {
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+    }
+    
+    .section-padding {
+        padding: 100px 0;
+    }
+    
+    .hero-section {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .blog-card {
+        transition: all 0.3s ease;
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .blog-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .client-logo {
+        transition: all 0.3s ease;
+        filter: grayscale(100%);
+    }
+    
+    .client-logo:hover {
+        filter: grayscale(0%);
+        transform: scale(1.1);
+    }
+    
+    .btn-gradient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-gradient:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        color: white;
+    }
+    
+    /* AOS Custom Animations */
+    [data-aos="zoom-in-3d"] {
+        transform: scale3d(0.3, 0.3, 0.3) rotateX(20deg);
+        opacity: 0;
+        transition-property: transform, opacity;
+    }
+    
+    [data-aos="zoom-in-3d"].aos-animate {
+        transform: scale3d(1, 1, 1) rotateX(0deg);
+        opacity: 1;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section d-flex align-items-center position-relative">
+    <!-- 3D Background Elements -->
+    <div class="hero-3d-element" style="top: 10%; left: 10%; font-size: 3rem;">
+        <i class="fas fa-cube text-white"></i>
+    </div>
+    <div class="hero-3d-element" style="top: 20%; right: 15%; font-size: 2rem; animation-delay: -5s;">
+        <i class="fas fa-code text-white"></i>
+    </div>
+    <div class="hero-3d-element" style="bottom: 30%; left: 20%; font-size: 2.5rem; animation-delay: -10s;">
+        <i class="fas fa-mobile-alt text-white"></i>
+    </div>
+    <div class="hero-3d-element" style="bottom: 10%; right: 10%; font-size: 3.5rem; animation-delay: -15s;">
+        <i class="fas fa-cloud text-white"></i>
+    </div>
+    
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
+                <div class="mb-4">
+                    <span class="badge bg-warning text-dark px-4 py-2 rounded-pill fs-6">
+                        <i class="fas fa-sparkles me-2"></i>Premium Digital Solutions
+                    </span>
+                </div>
+                
+                <h1 class="display-2 fw-bold text-white mb-4">
+                    Digital Platforms Built with 
+                    <span class="text-warning">Purpose</span>
+                </h1>
+                
+                <p class="lead text-white-50 mb-4 fs-4">
+                    Transform Your Business with Cutting-Edge Technology
+                </p>
+                
+                <p class="text-white mb-5 fs-5">
+                    We create powerful mobile applications, web platforms, enterprise solutions, and data-driven systems 
+                    that deliver real results for your business across all digital touchpoints.
+                </p>
+                
+                <div class="d-flex flex-column flex-sm-row gap-3 mb-5">
+                    <a href="#contact" class="btn btn-warning btn-lg px-5 py-3 fs-5">
+                        <i class="fas fa-rocket me-2"></i>Start Your Project
+                    </a>
+                    <a href="#portfolio" class="btn btn-outline-light btn-lg px-5 py-3 fs-5">
+                        <i class="fas fa-play me-2"></i>View Our Work
+                    </a>
+                </div>
+                
+                <!-- Stats Counter -->
+                <div class="row text-center">
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="stats-counter" data-aos="zoom-in" data-aos-delay="100">500+</div>
+                        <small class="text-white-50 fs-6">Projects Delivered</small>
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="stats-counter" data-aos="zoom-in" data-aos-delay="200">200+</div>
+                        <small class="text-white-50 fs-6">Happy Clients</small>
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="stats-counter" data-aos="zoom-in" data-aos-delay="300">50+</div>
+                        <small class="text-white-50 fs-6">Expert Team</small>
+                    </div>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="stats-counter" data-aos="zoom-in" data-aos-delay="400">15+</div>
+                        <small class="text-white-50 fs-6">Years Experience</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1000">
+                <div class="text-center">
+                    <div class="floating-animation">
+                        <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                             alt="Digital Innovation 3D" class="img-fluid rounded-4 shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="section-padding bg-light" id="services">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-primary text-white px-4 py-2 rounded-pill mb-3 fs-6">
+                <i class="fas fa-cogs me-2"></i>Our Comprehensive Services
+            </span>
+            <h2 class="display-4 fw-bold mb-4">Complete Digital Solutions</h2>
+            <p class="lead text-muted fs-5 col-lg-8 mx-auto">
+                From concept to deployment, we provide end-to-end digital services that transform your business 
+                with cutting-edge technology and innovative solutions.
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Web Development -->
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in-3d" data-aos-delay="100">
+                <div class="card h-100 border-0 shadow-lg card-3d">
+                    <div class="card-body text-center p-5">
+                        <div class="service-icon-3d">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h5 class="card-title fw-bold fs-4 mb-3">Web Development</h5>
+                        <p class="card-text text-muted mb-4">
+                            Modern, responsive web applications built with React, Vue, Angular, and Node.js 
+                            for optimal performance and user experience.
+                        </p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">React</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Node.js</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">TypeScript</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Development -->
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in-3d" data-aos-delay="200">
+                <div class="card h-100 border-0 shadow-lg card-3d">
+                    <div class="card-body text-center p-5">
+                        <div class="service-icon-3d">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h5 class="card-title fw-bold fs-4 mb-3">Mobile Development</h5>
+                        <p class="card-text text-muted mb-4">
+                            Native and cross-platform mobile applications for iOS and Android 
+                            using React Native, Flutter, and Swift technologies.
+                        </p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">React Native</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Flutter</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Swift</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Science -->
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in-3d" data-aos-delay="300">
+                <div class="card h-100 border-0 shadow-lg card-3d">
+                    <div class="card-body text-center p-5">
+                        <div class="service-icon-3d">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h5 class="card-title fw-bold fs-4 mb-3">Data Science & Analytics</h5>
+                        <p class="card-text text-muted mb-4">
+                            Transform your data into actionable insights with machine learning, 
+                            AI, and advanced analytics solutions that drive business growth.
+                        </p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">Python</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">TensorFlow</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Power BI</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UX/UI Design -->
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in-3d" data-aos-delay="400">
+                <div class="card h-100 border-0 shadow-lg card-3d">
+                    <div class="card-body text-center p-5">
+                        <div class="service-icon-3d">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h5 class="card-title fw-bold fs-4 mb-3">UX/UI Design</h5>
+                        <p class="card-text text-muted mb-4">
+                            Create intuitive and engaging user experiences with modern design principles, 
+                            user research, and prototyping for optimal user satisfaction.
+                        </p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">Figma</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Adobe XD</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Sketch</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cloud Development -->
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in-3d" data-aos-delay="500">
+                <div class="card h-100 border-0 shadow-lg card-3d">
+                    <div class="card-body text-center p-5">
+                        <div class="service-icon-3d">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h5 class="card-title fw-bold fs-4 mb-3">Cloud Development</h5>
+                        <p class="card-text text-muted mb-4">
+                            Scalable cloud solutions using AWS, Azure, and Google Cloud Platform 
+                            for high-performance, secure, and cost-effective applications.
+                        </p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">AWS</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Azure</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">GCP</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DevOps -->
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in-3d" data-aos-delay="600">
+                <div class="card h-100 border-0 shadow-lg card-3d">
+                    <div class="card-body text-center p-5">
+                        <div class="service-icon-3d">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h5 class="card-title fw-bold fs-4 mb-3">DevOps & CI/CD</h5>
+                        <p class="card-text text-muted mb-4">
+                            Streamline your development pipeline with automated testing, deployment, 
+                            and monitoring using Docker, Kubernetes, and Jenkins.
+                        </p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">Docker</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Kubernetes</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Jenkins</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cyber Security -->
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in-3d" data-aos-delay="700">
+                <div class="card h-100 border-0 shadow-lg card-3d">
+                    <div class="card-body text-center p-5">
+                        <div class="service-icon-3d">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5 class="card-title fw-bold fs-4 mb-3">Cyber Security</h5>
+                        <p class="card-text text-muted mb-4">
+                            Protect your digital assets with comprehensive security solutions, 
+                            vulnerability assessments, and compliance management systems.
+                        </p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">Penetration Testing</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">GDPR</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">ISO 27001</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enterprise Software -->
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in-3d" data-aos-delay="800">
+                <div class="card h-100 border-0 shadow-lg card-3d">
+                    <div class="card-body text-center p-5">
+                        <div class="service-icon-3d">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h5 class="card-title fw-bold fs-4 mb-3">Enterprise Software</h5>
+                        <p class="card-text text-muted mb-4">
+                            Custom enterprise solutions including ERP, CRM, and business intelligence 
+                            platforms tailored to your organization's specific needs.
+                        </p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">ERP</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">CRM</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">SAP</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- n8n Development -->
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in-3d" data-aos-delay="900">
+                <div class="card h-100 border-0 shadow-lg card-3d">
+                    <div class="card-body text-center p-5">
+                        <div class="service-icon-3d">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h5 class="card-title fw-bold fs-4 mb-3">n8n Automation</h5>
+                        <p class="card-text text-muted mb-4">
+                            Streamline your workflows with powerful n8n automation solutions, 
+                            connecting your favorite tools and services seamlessly.
+                        </p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">Workflow Automation</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">API Integration</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Zapier Alternative</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EDI Solutions -->
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in-3d" data-aos-delay="1000">
+                <div class="card h-100 border-0 shadow-lg card-3d">
+                    <div class="card-body text-center p-5">
+                        <div class="service-icon-3d">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h5 class="card-title fw-bold fs-4 mb-3">EDI Solutions</h5>
+                        <p class="card-text text-muted mb-4">
+                            Electronic Data Interchange solutions for seamless B2B communication, 
+                            transaction processing, and supply chain management.
+                        </p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">B2B Integration</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Supply Chain</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">AS2/FTPS</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="#contact" class="btn btn-gradient btn-lg px-5 py-3">
+                Get Started Today <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Section -->
+<section class="section-padding" id="portfolio">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-success text-white px-4 py-2 rounded-pill mb-3 fs-6">
+                <i class="fas fa-briefcase me-2"></i>Our Success Stories
+            </span>
+            <h2 class="display-4 fw-bold mb-4">Featured Projects</h2>
+            <p class="lead text-muted fs-5 col-lg-8 mx-auto">
+                Explore our successful projects and see how we've helped businesses transform 
+                their digital presence with innovative solutions.
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Project 1: E-Commerce Platform -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="project-card">
+                    <img src="https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="E-Commerce Platform" class="img-fluid">
+                    <div class="project-overlay">
+                        <h5 class="fw-bold mb-3">Enterprise E-Commerce Platform</h5>
+                        <p class="mb-4">Complete e-commerce solution with AI-powered recommendations, mobile app, and analytics dashboard.</p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">React</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Node.js</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">MongoDB</span>
+                        </div>
+                        <a href="#" class="btn btn-light">
+                            View Case Study <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Healthcare Mobile App -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="project-card">
+                    <img src="https://images.pexels.com/photos/4033148/pexels-photo-4033148.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="Healthcare Mobile App" class="img-fluid">
+                    <div class="project-overlay">
+                        <h5 class="fw-bold mb-3">Healthcare Mobile Application</h5>
+                        <p class="mb-4">HIPAA-compliant telemedicine app with appointment scheduling, video calls, and patient records.</p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">React Native</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">AWS</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">WebRTC</span>
+                        </div>
+                        <a href="#" class="btn btn-light">
+                            View Case Study <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: Data Analytics Dashboard -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="project-card">
+                    <img src="https://images.pexels.com/photos/590016/pexels-photo-590016.jpg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="Data Analytics Dashboard" class="img-fluid">
+                    <div class="project-overlay">
+                        <h5 class="fw-bold mb-3">AI-Powered Analytics Dashboard</h5>
+                        <p class="mb-4">Real-time business intelligence platform with machine learning insights and predictive analytics.</p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">Python</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">TensorFlow</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">D3.js</span>
+                        </div>
+                        <a href="#" class="btn btn-light">
+                            View Case Study <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: Enterprise Software -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="project-card">
+                    <img src="https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="Enterprise Software" class="img-fluid">
+                    <div class="project-overlay">
+                        <h5 class="fw-bold mb-3">Enterprise Resource Planning</h5>
+                        <p class="mb-4">Custom ERP solution for manufacturing company with inventory management and workflow automation.</p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">Java</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Spring Boot</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">PostgreSQL</span>
+                        </div>
+                        <a href="#" class="btn btn-light">
+                            View Case Study <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5: Cloud Migration -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                <div class="project-card">
+                    <img src="https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="Cloud Migration" class="img-fluid">
+                    <div class="project-overlay">
+                        <h5 class="fw-bold mb-3">Cloud Infrastructure Migration</h5>
+                        <p class="mb-4">Complete migration of legacy systems to AWS cloud with 99.9% uptime and 40% cost reduction.</p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">AWS</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Docker</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Terraform</span>
+                        </div>
+                        <a href="#" class="btn btn-light">
+                            View Case Study <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 6: Cybersecurity Solution -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                <div class="project-card">
+                    <img src="https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="Cybersecurity Solution" class="img-fluid">
+                    <div class="project-overlay">
+                        <h5 class="fw-bold mb-3">Advanced Security Platform</h5>
+                        <p class="mb-4">Comprehensive cybersecurity solution with threat detection, incident response, and compliance monitoring.</p>
+                        <div class="mb-4">
+                            <span class="badge bg-light text-dark me-2 mb-2">SIEM</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Machine Learning</span>
+                            <span class="badge bg-light text-dark me-2 mb-2">Blockchain</span>
+                        </div>
+                        <a href="#" class="btn btn-light">
+                            View Case Study <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="#contact" class="btn btn-gradient btn-lg px-5 py-3">
+                Start Your Project <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section-padding gradient-bg">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-warning text-dark px-4 py-2 rounded-pill mb-3 fs-6">
+                <i class="fas fa-star me-2"></i>Client Success Stories
+            </span>
+            <h2 class="display-4 fw-bold text-white mb-4">What Our Clients Say</h2>
+            <p class="lead text-white-50 fs-5 col-lg-8 mx-auto">
+                Don't just take our word for it. Here's what our clients have to say about their transformative experience with our team.
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Testimonial 1 -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="testimonial-card rounded-4 p-4 h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="https://images.pexels.com/photos/3760044/pexels-photo-3760044.jpeg?auto=compress&cs=tinysrgb&w=150" 
+                             alt="Sarah Johnson" class="rounded-circle me-3" width="60" height="60" style="object-fit: cover;">
+                        <div>
+                            <h6 class="text-white mb-1 fw-bold">Sarah Johnson</h6>
+                            <small class="text-white-50">CTO, TechCorp Solutions</small>
+                            <div class="text-warning mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-white-50 mb-4">
+                        "Their team delivered an exceptional enterprise solution that transformed our business operations. 
+                        The level of expertise and attention to detail was outstanding."
+                    </p>
+                    <small class="text-warning fw-semibold">Fortune 500 Technology Company</small>
+                </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="testimonial-card rounded-4 p-4 h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="https://images.pexels.com/photos/3777622/pexels-photo-3777622.jpeg?auto=compress&cs=tinysrgb&w=150" 
+                             alt="Michael Chen" class="rounded-circle me-3" width="60" height="60" style="object-fit: cover;">
+                        <div>
+                            <h6 class="text-white mb-1 fw-bold">Michael Chen</h6>
+                            <small class="text-white-50">Founder, HealthTech Innovations</small>
+                            <div class="text-warning mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-white-50 mb-4">
+                        "The mobile app they developed for our healthcare platform exceeded all expectations. 
+                        Professional, secure, and user-friendly - exactly what we needed."
+                    </p>
+                    <small class="text-warning fw-semibold">Healthcare Technology Startup</small>
+                </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="testimonial-card rounded-4 p-4 h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="https://images.pexels.com/photos/3184460/pexels-photo-3184460.jpeg?auto=compress&cs=tinysrgb&w=150" 
+                             alt="Emma Davis" class="rounded-circle me-3" width="60" height="60" style="object-fit: cover;">
+                        <div>
+                            <h6 class="text-white mb-1 fw-bold">Emma Davis</h6>
+                            <small class="text-white-50">VP Engineering, DataFlow Inc</small>
+                            <div class="text-warning mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-white-50 mb-4">
+                        "Their data science expertise helped us unlock valuable insights from our data. 
+                        The AI-powered analytics dashboard they built is now central to our operations."
+                    </p>
+                    <small class="text-warning fw-semibold">Big Data Analytics Company</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="section-padding bg-light" id="team">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-info text-white px-4 py-2 rounded-pill mb-3 fs-6">
+                <i class="fas fa-users me-2"></i>Expert Team
+            </span>
+            <h2 class="display-4 fw-bold mb-4">Meet Our Specialists</h2>
+            <p class="lead text-muted fs-5 col-lg-8 mx-auto">
+                Our diverse team of passionate professionals brings together decades of experience 
+                in cutting-edge technologies and innovative solutions.
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Team Member 1 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="team-member-card">
+                    <img src="https://images.pexels.com/photos/3777622/pexels-photo-3777622.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                         alt="Alex Rodriguez" class="img-fluid">
+                    <div class="social-overlay text-center">
+                        <h5 class="text-white fw-bold mb-2">Alex Rodriguez</h5>
+                        <p class="text-warning mb-3">Lead Full-Stack Developer</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Member 2 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="team-member-card">
+                    <img src="https://images.pexels.com/photos/3760044/pexels-photo-3760044.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                         alt="Sarah Kim" class="img-fluid">
+                    <div class="social-overlay text-center">
+                        <h5 class="text-white fw-bold mb-2">Sarah Kim</h5>
+                        <p class="text-warning mb-3">Data Science Director</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Member 3 -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="team-member-card">
+                    <img src="https://images.pexels.com/photos/3184460/pexels-photo-3184460.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                         alt="David Thompson" class="img-fluid">
+                    <div class="social-overlay text-center">
+                        <h5 class="text-white fw-bold mb-2">David Thompson</h5>
+                        <p class="text-warning mb-3">Cloud Architect</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="#contact" class="btn btn-gradient btn-lg px-5 py-3">
+                Join Our Team <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Section -->
+<section class="section-padding" id="blog">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge" style="background: #6f42c1; color: white;" class="px-4 py-2 rounded-pill mb-3 fs-6">
+                <i class="fas fa-blog me-2"></i>Latest Insights
+            </span>
+            <h2 class="display-4 fw-bold mb-4">Technology Blog</h2>
+            <p class="lead text-muted fs-5 col-lg-8 mx-auto">
+                Stay updated with the latest trends, best practices, and insights from our team of technology experts 
+                and industry thought leaders.
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Blog Post 1 -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="blog-card card h-100">
+                    <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="AI in Business" class="card-img-top" style="height: 250px; object-fit: cover;">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-primary">Artificial Intelligence</span>
+                            <small class="text-muted">8 min read</small>
+                        </div>
+                        <h5 class="card-title fw-bold">The Future of AI in Enterprise Applications</h5>
+                        <p class="card-text text-muted">
+                            Explore how artificial intelligence is revolutionizing business operations and creating new opportunities for growth.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">Dr. Sarah Kim</small>
+                            <a href="#" class="btn btn-outline-primary btn-sm">
+                                Read More <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 2 -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="blog-card card h-100">
+                    <img src="https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="Cloud Security" class="card-img-top" style="height: 250px; object-fit: cover;">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-success">Cloud Computing</span>
+                            <small class="text-muted">6 min read</small>
+                        </div>
+                        <h5 class="card-title fw-bold">Best Practices for Cloud Security in 2024</h5>
+                        <p class="card-text text-muted">
+                            Learn about the latest security measures and compliance standards for protecting your cloud infrastructure.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">David Thompson</small>
+                            <a href="#" class="btn btn-outline-primary btn-sm">
+                                Read More <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 3 -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="blog-card card h-100">
+                    <img src="https://images.pexels.com/photos/4033148/pexels-photo-4033148.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                         alt="Mobile Development" class="card-img-top" style="height: 250px; object-fit: cover;">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-warning text-dark">Mobile Development</span>
+                            <small class="text-muted">5 min read</small>
+                        </div>
+                        <h5 class="card-title fw-bold">React Native vs Flutter: Choosing the Right Framework</h5>
+                        <p class="card-text text-muted">
+                            A comprehensive comparison of the two leading cross-platform mobile development frameworks.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">Alex Rodriguez</small>
+                            <a href="#" class="btn btn-outline-primary btn-sm">
+                                Read More <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="#" class="btn btn-gradient btn-lg px-5 py-3">
+                View All Articles <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Clients Section -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h3 class="fw-bold mb-4">Trusted by Industry Leaders</h3>
+            <p class="text-muted fs-5">We're proud to work with amazing clients from around the world across various industries.</p>
+        </div>
+        
+        <div class="row align-items-center justify-content-center">
+            <div class="col-lg-2 col-md-4 col-6 mb-4 text-center" data-aos="fade-up" data-aos-delay="100">
+                <div class="client-logo p-3">
+                    <div class="bg-white rounded shadow-sm p-4" style="min-height: 80px; display: flex; align-items: center; justify-content: center;">
+                        <strong class="text-primary fs-5">TechCorp</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4 text-center" data-aos="fade-up" data-aos-delay="150">
+                <div class="client-logo p-3">
+                    <div class="bg-white rounded shadow-sm p-4" style="min-height: 80px; display: flex; align-items: center; justify-content: center;">
+                        <strong class="text-success fs-5">HealthTech</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4 text-center" data-aos="fade-up" data-aos-delay="200">
+                <div class="client-logo p-3">
+                    <div class="bg-white rounded shadow-sm p-4" style="min-height: 80px; display: flex; align-items: center; justify-content: center;">
+                        <strong class="text-info fs-5">DataFlow</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4 text-center" data-aos="fade-up" data-aos-delay="250">
+                <div class="client-logo p-3">
+                    <div class="bg-white rounded shadow-sm p-4" style="min-height: 80px; display: flex; align-items: center; justify-content: center;">
+                        <strong class="text-warning fs-5">CloudTech</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4 text-center" data-aos="fade-up" data-aos-delay="300">
+                <div class="client-logo p-3">
+                    <div class="bg-white rounded shadow-sm p-4" style="min-height: 80px; display: flex; align-items: center; justify-content: center;">
+                        <strong class="text-danger fs-5">SecureNet</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6 mb-4 text-center" data-aos="fade-up" data-aos-delay="350">
+                <div class="client-logo p-3">
+                    <div class="bg-white rounded shadow-sm p-4" style="min-height: 80px; display: flex; align-items: center; justify-content: center;">
+                        <strong class="text-dark fs-5">Enterprise+</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section-padding gradient-bg" id="contact">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8" data-aos="fade-right">
+                <h2 class="display-4 fw-bold text-white mb-4">Ready to Transform Your Business?</h2>
+                <p class="lead text-white-50 mb-4 fs-5">
+                    Let's discuss how we can help you achieve your digital transformation goals 
+                    with our comprehensive suite of expert development services and innovative solutions.
+                </p>
+                <div class="row text-white-50 mb-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-warning me-3 fs-5"></i>
+                            <span>Free Initial Consultation</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-warning me-3 fs-5"></i>
+                            <span>24/7 Technical Support</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-warning me-3 fs-5"></i>
+                            <span>Agile Development Process</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-warning me-3 fs-5"></i>
+                            <span>Post-Launch Maintenance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center" data-aos="fade-left">
+                <a href="#" class="btn btn-warning btn-lg px-5 py-4 pulse-animation fs-4">
+                    <i class="fas fa-rocket me-2"></i>Start Your Project Today
+                </a>
+                <div class="mt-4 text-white-50">
+                    <p class="mb-2">
+                        <i class="fas fa-phone me-2"></i>+1 (555) 123-4567
+                    </p>
+                    <p class="mb-2">
+                        <i class="fas fa-envelope me-2"></i>info@digitalservices.com
+                    </p>
+                    <p class="mb-0">
+                        <i class="fas fa-map-marker-alt me-2"></i>San Francisco, CA
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Add AOS Animation Library -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 800,
+        once: true,
+        mirror: false
+    });
+</script>
+{% endblock %}

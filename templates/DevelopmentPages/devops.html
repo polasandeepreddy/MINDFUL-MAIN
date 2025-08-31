@@ -1,0 +1,1231 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}DevOps & Automation - MindFul {% endblock %}
+
+{% block content %}
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #7C3AED, #F59E0B);
+            --secondary-gradient: linear-gradient(135deg, #EF4444, #10B981);
+            --violet: #7C3AED;
+            --amber: #F59E0B;
+            --red: #EF4444;
+            --emerald: #10B981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+    
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(245, 158, 11, 0.9)), 
+                  url('https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=1200');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .floating-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-circle, .geometric-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 10s infinite ease-in-out;
+    }
+
+    .floating-circle {
+      width: 60px;
+      height: 60px;
+      background: #ffffff;
+    }
+
+    .floating-circle:nth-child(1) {
+      top: 10%;
+      left: 15%;
+    }
+
+    .floating-circle:nth-child(2) {
+      bottom: 20%;
+      right: 10%;
+    }
+
+    .floating-circle:nth-child(3) {
+      top: 50%;
+      left: 75%;
+    }
+
+    .geometric-shape.triangle {
+      width: 0;
+      height: 0;
+      border-left: 30px solid transparent;
+      border-right: 30px solid transparent;
+      border-bottom: 60px solid white;
+      top: 70%;
+      left: 20%;
+    }
+
+    .geometric-shape.square {
+      width: 50px;
+      height: 50px;
+      background-color: white;
+      top: 30%;
+      right: 20%;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      margin-bottom: 30px;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, var(--violet), var(--amber));
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 10px;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+.btn-outline-custom {
+      border: 2px solid #fff;
+      background: transparent;
+      color: #fff;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 10px;
+    }
+
+    .btn-outline-custom:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-icon {
+      font-size: 3rem;
+      color: #facc15;
+      margin-bottom: 20px;
+      animation: iconBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.25rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+
+      .btn-gradient, .btn-outline-custom {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: white;
+            position: relative;
+        }
+
+        .stat-item {
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--violet);
+            transition: all 0.4s ease;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .stat-item:hover .stat-number {
+            color: var(--amber);
+            text-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Platform Cards */
+        .platform-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            background: white;
+        }
+
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .platform-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-20px) rotateX(5deg);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .platform-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .platform-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .platform-card:hover .platform-icon::before {
+            opacity: 1;
+        }
+
+        .platform-card:hover .platform-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Service Cards */
+        .service-card {
+            transition: all 0.5s ease;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            background: white;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.05), rgba(245, 158, 11, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        /* Technology Badges */
+        .tech-badge {
+            background: linear-gradient(135deg, #EDE9FE, #FEF3C7);
+            color: #5B21B6;
+            transition: all 0.3s ease;
+            border: 1px solid #C4B5FD;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .tech-badge:hover::before {
+            left: 100%;
+        }
+
+        .tech-badge:hover {
+            background: linear-gradient(135deg, #C4B5FD, #FDE68A);
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 8px 16px rgba(91, 33, 182, 0.2);
+        }
+
+        /* App Type Cards */
+        .app-type-card {
+            transition: all 0.5s ease;
+            overflow: hidden;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(245, 158, 11, 0.9));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+        }
+
+        .app-type-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .app-type-card:hover {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            transform: translateY(-15px) rotateY(5deg);
+        }
+
+        .app-type-card img {
+            transition: transform 0.5s ease;
+        }
+
+        .app-type-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Section Titles */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+            animation: underlineGrow 0.8s ease-out;
+        }
+
+        @keyframes underlineGrow {
+            0% { width: 0; }
+            100% { width: 80px; }
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary-gradient);
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: patternMove 20s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(60px) translateY(60px); }
+        }
+
+        /* Parallax Effect */
+        .parallax {
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Feature Check Animations */
+        .feature-check {
+            color: var(--violet);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .feature-check:hover {
+            transform: scale(1.2) rotate(360deg);
+            color: var(--amber);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .floating-stat {
+                position: static;
+                margin-top: 30px;
+                display: inline-block;
+            }
+            
+            .geometric-shape,
+            .floating-circle {
+                display: none;
+            }
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .circle-number {
+        width: 64px;
+        height: 64px;
+        background-color: #7C3AED;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin: 0 auto;
+        }
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.fade-in:nth-child(1) { animation-delay: 0.1s; }
+.fade-in:nth-child(2) { animation-delay: 0.2s; }
+.fade-in:nth-child(3) { animation-delay: 0.3s; }
+.fade-in:nth-child(4) { animation-delay: 0.4s; }
+.fade-in:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+    </div>
+
+<!-- Hero Section -->
+<section class="hero-section d-flex align-items-center justify-content-center text-white pt-5 mt-5">
+    <div class="container hero-content text-center">
+        <div class="hero-icon mb-3">
+            <i class="fas fa-cogs fa-3x text-warning"></i>
+        </div>
+        <h1 class="hero-title display-4 fw-bold mb-3">DevOps & Automation Excellence</h1>
+        <p class="hero-subtitle lead mb-4">
+           Streamline your development workflow with CI/CD pipelines, infrastructure automation, and monitoring solutions. 
+           Accelerate delivery, reduce errors, and scale efficiently with modern DevOps practices and tools.
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <button class="btn-gradient px-4 py-2 rounded-pill text-white border-0">
+                <i class="fas fa-rocket me-2"></i> Automate Infrastructure
+            </button>
+            <button class="btn-outline-custom px-4 py-2 rounded-pill text-white border border-white">
+                <i class="fas fa-play me-2"></i> View Pipeline Demo
+            </button>
+        </div>
+    </div>
+</section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2" data-target="2500">0+</div>
+                        <div class="text-muted fw-medium">Deployments</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2" data-target="90">0%</div>
+                        <div class="text-muted fw-medium">Faster Delivery</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2" data-target="95">0%</div>
+                        <div class="text-muted fw-medium">Error Reduction</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <div class="stat-number mb-2">99.9%</div>
+                        <div class="text-muted fw-medium">Uptime</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+<!-- Why Choose Us Section -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">Why Choose Our DevOps Team</h2>
+      <p class="lead text-muted mx-auto" style="max-width: 700px;">
+        We combine industry best practices with cutting-edge tools to deliver reliable, scalable automation solutions
+      </p>
+    </div>
+    <div class="row justify-content-center g-4">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-arrow-repeat fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">CI/CD Expertise</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-gear fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Automation</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-speedometer2 fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Performance</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-shield-check fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Security</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-graph-up fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Monitoring</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="feature-box text-center p-3 shadow-sm rounded-4 bg-light h-100 hover-effect">
+          <i class="bi bi-arrow-up-right fs-2 text-primary mb-2"></i>
+          <h6 class="fw-semibold text-dark mb-0">Scalability</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hover-effect {
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+  }
+  .hover-effect:hover {
+    background-color: #7C3AED;
+    color: #fff !important;
+    transform: translateY(-5px);
+  }
+  .hover-effect:hover i {
+    color: #fff;
+  }
+</style>
+
+    <!-- DevOps Services Section -->
+    <section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">DevOps Services & Solutions</h2>
+        <p class="lead text-muted mx-auto reveal" style="max-width: 600px;">
+            Comprehensive DevOps services from consultation to implementation and ongoing support.
+        </p>
+        </div>
+        <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="100">
+            <div class="platform-icon bg-primary mx-auto mb-4">
+                <i class="fas fa-code-branch fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">CI/CD Pipelines</h3>
+            <p class="text-muted">Automated build, test, and deployment pipelines for faster, reliable software delivery with quality gates.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="200">
+            <div class="platform-icon bg-success mx-auto mb-4">
+                <i class="fas fa-server fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Infrastructure as Code</h3>
+            <p class="text-muted">Version-controlled infrastructure provisioning and management using Terraform, Ansible, and CloudFormation.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="300">
+            <div class="platform-icon bg-info mx-auto mb-4">
+                <i class="fas fa-chart-line fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Monitoring & Observability</h3>
+            <p class="text-muted">Comprehensive monitoring solutions with alerting, logging, and performance metrics for proactive issue resolution.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="400">
+            <div class="platform-icon bg-warning mx-auto mb-4">
+                <i class="fas fa-dharmachakra fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Container Orchestration</h3>
+            <p class="text-muted">Kubernetes and Docker container management with auto-scaling, service discovery, and load balancing.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="500">
+            <div class="platform-icon bg-danger mx-auto mb-4">
+                <i class="fas fa-shield-alt fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Security & Compliance</h3>
+            <p class="text-muted">DevSecOps practices with security scanning, compliance automation, and vulnerability management.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card platform-card h-100 text-center p-4 reveal" data-aos="fade-up" data-aos-delay="600">
+            <div class="platform-icon bg-secondary mx-auto mb-4">
+                <i class="fas fa-cloud fa-3x text-white"></i>
+            </div>
+            <h3 class="h4 fw-bold mb-3">Cloud Automation</h3>
+            <p class="text-muted">Multi-cloud automation, cost optimization, and governance across AWS, Azure, and Google Cloud platforms.</p>
+            </div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- DevOps Solutions Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">DevOps Implementation Solutions</h2>
+                <p class="lead text-muted mx-auto reveal" style="max-width: 600px;">
+                    Tailored DevOps transformations that align with your business goals and technical requirements
+                </p>
+            </div>
+            <div class="row g-4">
+
+                <!-- Solution 1 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-right">
+                        <img src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Pipeline Automation" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Pipeline Automation</h3>
+                            <p class="text-muted mb-4">End-to-end automation from code commit to production deployment with quality gates and rollback capabilities.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Automated Testing
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Quality Gates
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Blue-Green Deployment
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Rollback Automation
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 2 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-left">
+                        <img src="https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Monitoring Solutions" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Monitoring & Alerting</h3>
+                            <p class="text-muted mb-4">Comprehensive observability stack with metrics, logs, traces, and intelligent alerting systems.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Application Metrics
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Distributed Tracing
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Log Aggregation
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Smart Alerts
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 3 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-right">
+                        <img src="https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Container Management" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Container Platform</h3>
+                            <p class="text-muted mb-4">Production-ready Kubernetes clusters with automated scaling, service mesh, and multi-environment support.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Kubernetes Setup
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Service Mesh
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Auto Scaling
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Load Balancing
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 4 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-left">
+                        <img src="https://images.pexels.com/photos/4386466/pexels-photo-4386466.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Security Automation" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">DevSecOps Integration</h3>
+                            <p class="text-muted mb-4">Security-first approach with automated scanning, compliance checks, and vulnerability management.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Security Scanning
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Compliance Automation
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Vulnerability Management
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Access Control
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 5 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-right">
+                        <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Infrastructure Management" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Infrastructure Automation</h3>
+                            <p class="text-muted mb-4">Fully automated infrastructure provisioning, configuration management, and disaster recovery.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Auto Provisioning
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Configuration Management
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Disaster Recovery
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Cost Optimization
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 6 -->
+                <div class="col-md-6">
+                    <div class="card app-type-card h-100 reveal" data-aos="fade-left">
+                        <img src="https://images.pexels.com/photos/8566526/pexels-photo-8566526.jpeg?auto=compress&cs=tinysrgb&w=500" 
+                             class="card-img-top" alt="Performance Optimization" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">Performance Engineering</h3>
+                            <p class="text-muted mb-4">Performance testing, optimization, and capacity planning for high-traffic applications.</p>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Load Testing
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Performance Tuning
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Capacity Planning
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center small">
+                                        <span class="feature-check me-2">✓</span>
+                                        Bottleneck Analysis
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section class="py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="display-5 fw-bold text-dark mb-4 section-title reveal">DevOps Tools & Technologies</h2>
+            <p class="lead text-muted mb-5 mx-auto reveal" style="max-width: 600px;">
+                Industry-leading tools and technologies for building robust DevOps pipelines and automation workflows.
+            </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3 mb-5 reveal">
+        <!-- CI/CD Tools -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Jenkins</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">GitLab CI</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">GitHub Actions</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Azure DevOps</span>
+
+        <!-- Containers & Orchestration -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Docker</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Kubernetes</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Helm</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Istio</span>
+
+        <!-- Infrastructure as Code -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Terraform</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Ansible</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Pulumi</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">CloudFormation</span>
+
+        <!-- Monitoring & Observability -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Prometheus</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Grafana</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">ELK Stack</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Jaeger</span>
+
+        <!-- Cloud Platforms -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">AWS</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Azure</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Google Cloud</span>
+
+        <!-- Security Tools -->
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">SonarQube</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Vault</span>
+        <span class="badge tech-badge fs-6 px-4 py-3 rounded-pill">Trivy</span>
+    </div>
+
+    <div class="scroll-container">
+        <div class="scroll-item reveal" data-aos="fade-up" data-aos-delay="100">
+            <img src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                alt="Automation" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+            <h3 class="h5 fw-bold mb-2">Full Automation</h3>
+            <p class="text-muted">End-to-end pipeline automation and orchestration</p>
+        </div>
+        <div class="scroll-item reveal" data-aos="fade-up" data-aos-delay="200">
+            <img src="https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                alt="Monitoring" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+            <h3 class="h5 fw-bold mb-2">Real-time Monitoring</h3>
+            <p class="text-muted">Comprehensive observability and alerting systems</p>
+        </div>
+        <div class="scroll-item reveal" data-aos="fade-up" data-aos-delay="300">
+            <img src="https://images.pexels.com/photos/4386466/pexels-photo-4386466.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                alt="Security" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+            <h3 class="h5 fw-bold mb-2">Security Integration</h3>
+            <p class="text-muted">Built-in security scanning and compliance checks</p>
+        </div>
+        <div class="scroll-item reveal" data-aos="fade-up" data-aos-delay="400">
+            <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=400" 
+                alt="Scalability" class="img-fluid rounded-4 mb-3 shadow" style="height: 220px; width: 100%; object-fit: cover;">
+            <h3 class="h5 fw-bold mb-2">Auto Scaling</h3>
+            <p class="text-muted">Dynamic resource scaling based on demand</p>
+        </div>
+    </div>
+    </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+            <h2 class="display-6 fw-bold text-dark mb-3">Our DevOps Transformation Process</h2>
+            <p class="lead text-muted mx-auto" style="max-width: 700px;">
+                A proven methodology for implementing DevOps practices that deliver measurable business value
+            </p>
+            </div>
+
+            <div class="row text-center">
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">01</div>
+                <h5 class="fw-bold text-dark mb-2">Assessment & Planning</h5>
+                <p class="text-muted small">Evaluate current processes and design transformation roadmap</p>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">02</div>
+                <h5 class="fw-bold text-dark mb-2">Tool Selection & Setup</h5>
+                <p class="text-muted small">Choose and configure optimal toolchain for your needs</p>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">03</div>
+                <h5 class="fw-bold text-dark mb-2">Pipeline Implementation</h5>
+                <p class="text-muted small">Build automated CI/CD pipelines with quality gates</p>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">04</div>
+                <h5 class="fw-bold text-dark mb-2">Monitoring & Optimization</h5>
+                <p class="text-muted small">Implement observability and continuous improvement</p>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2 mx-auto mb-4">
+                <div class="circle-number mb-3">05</div>
+                <h5 class="fw-bold text-dark mb-2">Team Training & Support</h5>
+                <p class="text-muted small">Knowledge transfer and ongoing operational support</p>
+            </div>
+            </div>
+        </div>
+    </section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container text-center text-white">
+        <div class="reveal">
+            <h2 class="display-5 fw-bold mb-4">Transform Your Development Workflow</h2>
+            <p class="lead mb-5 mx-auto" style="max-width: 600px; color: rgba(255, 255, 255, 0.9);">
+                Accelerate delivery, improve quality, and scale efficiently with our expert DevOps automation solutions.
+            </p>
+            <div class="d-flex flex-column flex-sm-row gap-4 justify-content-center">
+                <a href="{% url 'contact' %}" class="btn btn-gradient btn-lg px-5 py-3 rounded-pill fw-semibold">
+                    <i class="fas fa-cogs me-2"></i>
+                    Start DevOps Transformation
+                </a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-custom btn-lg px-5 py-3 rounded-pill fw-semibold">
+                    <i class="fas fa-calendar me-2"></i>
+                    Schedule Assessment
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Hide loading overlay
+        window.addEventListener('load', () => {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            setTimeout(() => {
+                loadingOverlay.classList.add('hidden');
+            }, 1000);
+        });
+
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Counter animation for stats
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number[data-target]');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current) + (counter.textContent.includes('%') ? '%' : '+');
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.textContent = target + (counter.textContent.includes('%') ? '%' : '+');
+                    }
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCounter();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                
+                observer.observe(counter);
+            });
+        }
+
+        animateCounters();
+
+        // Auto scroll for showcase
+        const scrollContainer = document.querySelector('.scroll-container');
+        if (scrollContainer) {
+            setInterval(() => {
+                scrollContainer.scrollBy({
+                    left: scrollContainer.clientWidth,
+                    behavior: 'smooth'
+                });
+
+                if (scrollContainer.scrollLeft + scrollContainer.clientWidth >= scrollContainer.scrollWidth - 10) {
+                    setTimeout(() => {
+                        scrollContainer.scrollTo({ left: 0, behavior: 'smooth' });
+                    }, 1000);
+                }
+            }, 4000);
+        }
+
+    </script>
+
+{% endblock %}

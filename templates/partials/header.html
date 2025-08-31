@@ -1,0 +1,221 @@
+{% load static %}
+
+<!-- ✅ Navigation -->
+<nav id="mainNavbar" class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm py-2" style="background-color: white; transition: all 0.3s ease;">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center text-dark fw-bold" href="{% url 'home' %}">
+      <div class="me-2">
+        <img src="{% static 'logo/MINDFUL-LOGO.png' %}" alt="Mindful Logo" style="height: 55px;">
+      </div>
+      <div class="d-flex flex-column align-items-start lh-sm">
+        <div class="fw-bold fs-4 m-0">MINDFUL</div>
+        <small class="text-muted" style="font-size: 0.75rem;">Products</small>
+      </div>
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link text-dark fw-medium" href="{% url 'home' %}">Home</a>
+        </li>
+
+        <!-- Services Mega Dropdown -->
+        <li class="nav-item dropdown position-relative">
+          <a class="nav-link dropdown-toggle text-dark fw-medium" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Services
+          </a>
+          <div class="dropdown-menu mega-dropdown rounded-4 p-4 animate__animated animate__fadeInDown">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <a href="{% url 'services' %}" class="dropdown-item">All Services</a>
+                <a href="{% url 'web_development' %}?category=web" class="dropdown-item">Web Development</a>
+                <a href="{% url 'mobile_development' %}?category=mobile" class="dropdown-item">Mobile Development</a>
+                <a href="{% url 'Data_science' %}?category=data" class="dropdown-item">Data Science</a>
+                <a href="{% url 'ui_ux_design' %}?category=design" class="dropdown-item">UI/UX Design</a>
+                <a href="{% url 'cloud_development' %}?category=cloud" class="dropdown-item">Cloud Development</a>
+              </div>
+              <div class="col-md-6">
+                <a href="{% url 'devops' %}?category=devops" class="dropdown-item">DevOps</a>
+                <a href="{% url 'cyber_security' %}?category=cyber" class="dropdown-item">Cyber Security</a>
+                <a href="{% url 'enterprise_software_development' %}?category=enterprise" class="dropdown-item">Enterprise Software</a>
+                <a href="{% url 'n8n_development' %}?category=n8n" class="dropdown-item">N8N Development</a>
+                <a href="{% url 'edi_integration' %}?category=edi" class="dropdown-item">EDI Integration</a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-dark fw-medium" href="{% url 'industries' %}">Industries</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-dark fw-medium" href="{% url 'portfolio' %}">Our Work</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-dark fw-medium" href="{% url 'clients' %}">Clients</a>
+        </li>
+
+        <!-- Company Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-dark fw-medium" href="#" role="button" data-bs-toggle="dropdown">Company</a>
+          <ul class="dropdown-menu company-dropdown rounded-3 animate__animated animate__fadeInDown">
+            <li><a class="dropdown-item" href="{% url 'about' %}">About Us</a></li>
+            <li><a class="dropdown-item" href="{% url 'team' %}">Team</a></li>
+            <li><a class="dropdown-item" href="{% url 'careers' %}">Careers</a></li>
+            <li><a class="dropdown-item" href="{% url 'social_responsibility' %}">Social Responsibility</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-dark fw-medium" href="{% url 'blog' %}">Blog</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-dark fw-medium" href="{% url 'contact' %}">Contact</a>
+        </li>
+      </ul>
+
+      <!-- CTA -->
+      <div class="ms-lg-3 mt-3 mt-lg-0">
+        <a href="{% url 'contact' %}" class="btn btn-primary px-4 py-2 rounded-pill shadow-sm">Get Started</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ✅ Styles -->
+<style>
+  .navbar-hide {
+    transform: translateY(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .mega-dropdown {
+    width: 600px;
+    top: 100%;
+    left: 50%;
+    transform: translate(-50%, 10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    position: absolute;
+    z-index: 1000;
+    background-color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .nav-item.dropdown:hover .mega-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  .mega-dropdown .dropdown-item {
+    font-size: 0.95rem;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+    color: #1f2937;
+  }
+
+  .mega-dropdown .dropdown-item:hover {
+    background-color: #f3f4f6;
+    color: #1d4ed8;
+  }
+
+  .company-dropdown {
+    background-color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .company-dropdown .dropdown-item {
+    font-size: 0.95rem;
+    padding: 0.6rem 1rem;
+    color: #1f2937;
+  }
+
+  .company-dropdown .dropdown-item:hover {
+    background-color: #f3f4f6;
+    color: #1d4ed8;
+  }
+
+  body.dark-mode .mega-dropdown,
+  body.dark-mode .company-dropdown {
+    background-color: #1e293b !important;
+  }
+
+  body.dark-mode .mega-dropdown .dropdown-item,
+  body.dark-mode .company-dropdown .dropdown-item {
+    color: #e2e8f0 !important;
+  }
+
+  body.dark-mode .mega-dropdown .dropdown-item:hover,
+  body.dark-mode .company-dropdown .dropdown-item:hover {
+    background-color: #334155 !important;
+    color: #93c5fd !important;
+  }
+
+  /* ✅ REMOVE BLUE OUTLINE ON FOCUS */
+  .nav-link:focus,
+  .dropdown-item:focus,
+  .navbar-toggler:focus,
+  .dropdown-toggle:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+</style>
+
+<!-- ✅ Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<!-- ✅ Scripts -->
+<script>
+  // Hide navbar on scroll
+  let lastScrollTop = 0;
+  const navbar = document.getElementById("mainNavbar");
+
+  window.addEventListener("scroll", () => {
+    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+    if (currentScroll > lastScrollTop && currentScroll > 100) {
+      navbar.classList.add("navbar-hide");
+    } else {
+      navbar.classList.remove("navbar-hide");
+    }
+
+    lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+  });
+
+  // Open dropdowns on hover
+  document.querySelectorAll('.nav-item.dropdown').forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      const toggle = item.querySelector('[data-bs-toggle="dropdown"]');
+      if (toggle) {
+        const dropdown = bootstrap.Dropdown.getOrCreateInstance(toggle);
+        dropdown.show();
+      }
+    });
+
+    item.addEventListener('mouseleave', () => {
+      const toggle = item.querySelector('[data-bs-toggle="dropdown"]');
+      if (toggle) {
+        const dropdown = bootstrap.Dropdown.getOrCreateInstance(toggle);
+        dropdown.hide();
+      }
+    });
+  });
+</script>
+
+<!-- ✅ Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
